@@ -138,6 +138,46 @@
   .section-photo img{display:block; width:100%; height:clamp(440px,92vw,620px);
     object-fit:cover; object-position:center 58%}
 
+
+  /* ---------- Cielo real de hoy / tránsitos ---------- */
+  .sky-today{max-width:920px; margin:0 auto 40px; text-align:center}
+  .sky-label{color:var(--muted); font-weight:900; letter-spacing:.16em; text-transform:uppercase; font-size:.74rem; margin:0 0 13px}
+  .sky-chips{display:flex; flex-wrap:wrap; gap:9px; justify-content:center}
+  .sky-chip{display:inline-flex; align-items:center; gap:8px; background:rgba(10,16,48,.62);
+    border:1.5px solid var(--line); border-radius:999px; padding:6px 15px 6px 7px; font-weight:800; font-size:.92rem; color:var(--soft)}
+  .sky-chip .disc{width:30px; height:30px; border-radius:50%; background:var(--c); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:1rem; font-weight:900; flex:none}
+  .sky-chip b{color:#fff}
+  .sky-chip .retro{color:#ff9dbf; font-weight:900}
+  .aspect-line{margin:15px auto 0; color:#ffe9a8; font-weight:800; line-height:1.55; max-width:720px}
+  .aspect-line .asp{color:var(--yellow2)}
+  .daily-label{display:inline-block; margin-top:20px; transform:rotate(-1.2deg);
+    background:linear-gradient(180deg,var(--yellow2),var(--yellow)); color:#141433;
+    font-weight:900; letter-spacing:.07em; text-transform:uppercase; font-size:.78rem; padding:7px 24px 6px;
+    clip-path:polygon(2% 15%, 30% 4%, 70% 10%, 98% 0%, 97% 60%, 100% 88%, 66% 96%, 28% 90%, 0% 100%, 1.5% 50%)}
+  .transit-list{margin:26px auto 0; max-width:640px; text-align:left; display:flex; flex-direction:column}
+  .transit-row{display:flex; gap:13px; align-items:flex-start; padding:12px 2px; border-bottom:1px solid rgba(140,155,255,.16)}
+  .transit-row:last-child{border-bottom:none}
+  .transit-row .disc{width:42px; height:42px; flex:none; border-radius:50%; background:var(--c); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:900;
+    box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+  .transit-row p{margin:0; color:var(--soft); font-weight:600; line-height:1.55}
+  .transit-row p b{color:#fff}
+  .transit-row .rel{font-weight:900}
+  .transit-row .rel.favorable{color:#7be3a8}
+  .transit-row .rel.tenso{color:#ff9dbf}
+  .transit-row .rel.intenso{color:var(--yellow2)}
+  .transit-row .rel.ajuste{color:#c9a7ff}
+  .meters{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 26px; max-width:680px; margin:28px auto 0; text-align:left}
+  .meter-row{font-weight:800}
+  .meter-top{display:flex; justify-content:space-between; gap:10px; margin-bottom:7px}
+  .meter-top .mv{color:var(--yellow2)}
+  .meter-bar{height:12px; border-radius:99px; background:rgba(140,155,255,.16); overflow:hidden}
+  .meter-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#e75480,#ffc21c)}
+  .essence-label{margin:34px 0 0; color:var(--muted); font-weight:900; letter-spacing:.2em; text-transform:uppercase; font-size:.74rem}
+  .oracle .secret.essence{font-size:clamp(1.45rem,4.6vw,1.8rem); margin-top:12px}
+  @media (max-width:760px){ .meters{grid-template-columns:1fr} }
+
   /* ---------- Carta Natal ---------- */
   .natal-panel{max-width:880px; margin:0 auto; background:var(--panel); border:1.5px solid var(--line);
     border-radius:28px; padding:clamp(22px,5vw,40px); position:relative; overflow:hidden}
@@ -455,8 +495,9 @@
     <div class="sec-head">
       <h2>Horóscopo <span class="y">de hoy</span></h2>
       <div><span class="sec-band" id="todayBand2">Hoy</span></div>
-      <p>Tu frase del día, sin anestesia. Toca tu signo y el Cowboy te suelta la verdad completa en el oráculo.</p>
+      <p>Lectura calculada con el cielo real de hoy: dónde están el Sol, la Luna y los planetas, y qué aspecto le hacen a tu signo. Mañana el cielo se mueve… y tu lectura también. Toca tu signo y el Cowboy te suelta la verdad completa, sin anestesia.</p>
     </div>
+    <div class="sky-today" id="skyToday"></div>
     <div class="sign-grid" id="signGrid" role="group" aria-label="Elige tu signo"></div>
     <article class="oracle" id="oraculo" aria-live="polite"></article>
   </section>
@@ -1005,47 +1046,286 @@
     });
   })();
 
-  /* ================= Horóscopo de hoy + oráculo ================= */
-  var dayOfYear = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
-  var grid = $("signGrid"), oracle = $("oraculo"), cards = [];
-  function showSign(i, scroll){
-    var s = SIGNS[i];
-    cards.forEach(function(b,j){
-      b.classList.toggle("active", j===i);
-      b.setAttribute("aria-pressed", j===i ? "true" : "false");
+  /* ============================================================
+     HORÓSCOPO DE HOY CON TRÁNSITOS REALES
+     La lectura de cada signo se calcula en el momento, desde las
+     posiciones reales del Sol, la Luna y los planetas (la misma
+     efeméride de la carta natal), tomadas al mediodía de hoy.
+     Cada signo se lee como su casa 1 solar: el planeta que cae en
+     un signo activa el área de vida correspondiente y le hace un
+     aspecto (conjunción, sextil, cuadratura, trígono, oposición…)
+     al signo. Como la Luna se mueve unos 13° al día y los demás
+     planetas también avanzan, mañana el cielo es otro y la
+     lectura también: nada de frases repetidas.
+     Se inicializa después de definir planetLon (ver carta natal).
+     ============================================================ */
+  var showSign;
+  function initHoroscope(){
+    var noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+    var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    var ART = {Sun:"El Sol", Moon:"La Luna", Mercury:"Mercurio", Venus:"Venus", Mars:"Marte",
+               Jupiter:"Júpiter", Saturn:"Saturno", Uranus:"Urano", Neptune:"Neptuno", Pluto:"Plutón"};
+    var THEME = {Sun:"tu identidad y tu brillo", Moon:"tus emociones y tu intuición",
+      Mercury:"tu mente, tus mensajes y tus papeles", Venus:"tu amor, tu dinero y tu placer",
+      Mars:"tu deseo, tu impulso y tus ganas de pelear", Jupiter:"tu suerte y tus oportunidades",
+      Saturn:"tus responsabilidades y tus límites", Uranus:"las sorpresas y los cambios de guion",
+      Neptune:"tus sueños y tu sensibilidad", Pluto:"tu poder y lo que estás transformando por dentro"};
+    var HOUSE_AREA = ["tu imagen y tu arranque", "tu dinero y lo que vales", "tus mensajes y tu entorno cercano",
+      "tu hogar y tu familia", "tu romance y tu creatividad", "tu trabajo diario y tu salud",
+      "tu pareja y tus acuerdos", "tu intimidad y el dinero compartido", "tus viajes, estudios y creencias",
+      "tu carrera y tu reputación", "tus amistades y tus proyectos", "tu descanso y lo que callas"];
+    var HOUSE_SHORT = ["tu imagen", "tu bolsillo", "tus mensajes", "tu casa", "tu romance", "tu rutina",
+      "tu pareja", "tu intimidad", "tu horizonte", "tu carrera", "tu gente", "tu descanso"];
+    /* distancia en signos -> aspecto que el tránsito le hace al signo */
+    var REL = [
+      {name:"conjunción", kind:"intenso",   score:2.2},
+      {name:"semisextil", kind:"ajuste",    score:0.2},
+      {name:"sextil",     kind:"favorable", score:1.6},
+      {name:"cuadratura", kind:"tenso",     score:-2.0},
+      {name:"trígono",    kind:"favorable", score:2.0},
+      {name:"quincuncio", kind:"ajuste",    score:-0.8},
+      {name:"oposición",  kind:"tenso",     score:-1.8},
+      {name:"quincuncio", kind:"ajuste",    score:-0.8},
+      {name:"trígono",    kind:"favorable", score:2.0},
+      {name:"cuadratura", kind:"tenso",     score:-2.0},
+      {name:"sextil",     kind:"favorable", score:1.6},
+      {name:"semisextil", kind:"ajuste",    score:0.2}
+    ];
+    var WEIGHT = {Sun:2.6, Moon:3.0, Mercury:2.1, Venus:2.1, Mars:2.1,
+                  Jupiter:1.7, Saturn:1.7, Uranus:1.1, Neptune:1.1, Pluto:1.1};
+
+    /* Posiciones reales de hoy al mediodía (+ retrógrados) */
+    var bodies = [];
+    PLANETS.forEach(function(p){
+      if(p.key === "Node") return;
+      var lon = planetLon(p.key, noon), retro = false;
+      if(p.key !== "Sun" && p.key !== "Moon"){
+        var d = angDiff(planetLon(p.key, new Date(noon.getTime() + 86400000)),
+                        planetLon(p.key, new Date(noon.getTime() - 86400000)));
+        retro = d < 0;
+      }
+      bodies.push({key:p.key, name:p.name, g:p.g, color:p.color, lon:lon,
+        sign:Math.floor(norm360(lon) / 30), deg:Math.floor(norm360(lon) % 30), retro:retro});
     });
-    oracle.style.setProperty("--c", s.color);
-    oracle.innerHTML =
-      '<div class="fade">' +
-      '<div class="disc" aria-hidden="true"><span>' + s.g + VS + '</span></div>' +
-      '<h3>' + s.name + '</h3>' +
-      '<p class="meta">' + s.dates + ' · Elemento ' + s.el + '</p>' +
-      '<p class="secret">' + s.secret + '</p>' +
-      '<div class="oracle-grid">' +
-        '<div class="oracle-cell"><h4>✦ Su luz</h4><p>' + s.virtue + '</p></div>' +
-        '<div class="oracle-cell"><h4>☽ Su sombra</h4><p>' + s.shadow + '</p></div>' +
-      '</div>' +
-      '<div class="verdict"><div class="who">El veredicto del Cowboy</div><p>«' + s.verdict + '»</p></div>' +
-      '</div>';
-    if(scroll) oracle.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    function body(key){
+      for(var i=0;i<bodies.length;i++) if(bodies[i].key === key) return bodies[i];
+      return null;
+    }
+    var sun = body("Sun"), moon = body("Moon");
+
+    /* Fase lunar real desde la elongación Luna–Sol */
+    var elong = norm360(moon.lon - sun.lon);
+    var illum = Math.round((1 - Math.cos(elong * RAD)) / 2 * 100);
+    var PHASES = [
+      ["luna nueva", "todo comienza en la oscuridad"],
+      ["luna creciente", "la flecha se está afilando"],
+      ["cuarto creciente", "es hora de decidir y disparar"],
+      ["gibosa creciente", "la verdad ya casi se ve entera"],
+      ["luna llena", "nada puede esconderse esta noche"],
+      ["gibosa menguante", "suelta lo que ya no te sirve"],
+      ["cuarto menguante", "perdona, pero no olvides la lección"],
+      ["luna menguante", "descansa, arquero: mañana hay otra verdad"]
+    ];
+    var phase = PHASES[Math.floor(((elong + 22.5) % 360) / 45)];
+    $("moonLine").innerHTML = "Esta noche · <b>" + phase[0] + " en " + SIGNS[moon.sign].name +
+      "</b> · " + illum + "% iluminada · " + phase[1];
+
+    /* Aspectos exactos entre planetas hoy (Sol a Saturno) */
+    var ASPECTS = [{a:0,n:"conjunción",g:"☌"},{a:60,n:"sextil",g:"⚹"},{a:90,n:"cuadratura",g:"□"},
+                   {a:120,n:"trígono",g:"△"},{a:180,n:"oposición",g:"☍"}];
+    var exact = [], fast = bodies.slice(0, 7);
+    for(var i=0;i<fast.length;i++) for(var j=i+1;j<fast.length;j++){
+      var diff = Math.abs(angDiff(fast[i].lon, fast[j].lon));
+      var limit = (fast[i].key === "Moon" || fast[j].key === "Moon") ? 3.5 : 2.5;
+      ASPECTS.forEach(function(asp){
+        var orb = Math.abs(diff - asp.a);
+        if(orb <= limit) exact.push({a:fast[i], b:fast[j], asp:asp, orb:orb});
+      });
+    }
+    exact.sort(function(x,y){ return x.orb - y.orb; });
+
+    /* Tira «El cielo real de hoy» */
+    var chips = bodies.slice(0, 7).map(function(b){
+      return '<span class="sky-chip"><span class="disc" style="--c:' + b.color + '" aria-hidden="true">' +
+        b.g + VS + '</span><span><b>' + b.name + '</b> en ' + SIGNS[b.sign].name + ' ' + b.deg + '°' +
+        (b.retro ? ' <span class="retro">℞ retrógrado</span>' : '') + '</span></span>';
+    }).join("");
+    var aspectLine = "";
+    if(exact.length){
+      aspectLine = '<p class="aspect-line">Aspecto' + (exact.length > 1 ? "s" : "") + ' exacto' +
+        (exact.length > 1 ? "s" : "") + ' de hoy: ' + exact.slice(0, 2).map(function(e){
+          return '<span class="asp">' + ART[e.a.key] + ' ' + e.asp.g + VS + ' ' + ART[e.b.key] +
+            '</span> (' + e.asp.n + ', orbe ' + e.orb.toFixed(1).replace(".", ",") + '°)';
+        }).join(" · ") + '</p>';
+    }
+    $("skyToday").innerHTML =
+      '<p class="sky-label">El cielo real de hoy · posiciones calculadas al mediodía</p>' +
+      '<div class="sky-chips">' + chips + '</div>' + aspectLine;
+
+    /* Tránsitos que tocan a cada signo, ordenados por fuerza */
+    function transitsFor(idx){
+      var list = bodies.map(function(b){
+        var dist = (b.sign - idx + 12) % 12, rel = REL[dist];
+        var exactness = 1 - Math.abs((norm360(b.lon) % 30) - 15) / 30; /* 0,5 a 1 */
+        var strength = WEIGHT[b.key] * (1 + Math.abs(rel.score) / 2) * exactness;
+        if(b.key === "Moon") strength += 0.6; /* la Luna manda en el día a día */
+        return {body:b, dist:dist, rel:rel, house:dist + 1, exactness:exactness, strength:strength};
+      });
+      list.sort(function(x,y){ return y.strength - x.strength; });
+      return list;
+    }
+    function pick(pool, seed){ return pool[Math.abs(seed) % pool.length]; }
+    function fill(tpl, t){
+      return tpl.replace("{P}", ART[t.body.key])
+                .replace("{S}", SIGNS[t.body.sign].name)
+                .replace("{a}", HOUSE_SHORT[t.house - 1])
+                .replace("{area}", HOUSE_AREA[t.house - 1])
+                .replace("{tema}", THEME[t.body.key]);
+    }
+
+    var PHRASES = {
+      favorable:["{P} te guiña el ojo en {a}. Hoy sí, aprovéchalo.",
+                 "{P} a tu favor: {a} pide paso, no permiso.",
+                 "Con {P} de tu lado, {a} se mueve hoy.",
+                 "{P} te abre una puerta en {a}. Entra sin tocar."],
+      tenso:["{P} te pone a prueba en {a}. Sin dramas, con cabeza.",
+             "Ojo con {P}: {a} viene con examen sorpresa.",
+             "{P} te aprieta en {a}. Respira antes de disparar.",
+             "Hoy {P} no negocia en {a}. Tú tampoco, pero con calma."],
+      intenso:["{P} está en tu signo: {a} manda hoy.",
+               "{P} te visita en casa: {a} a todo volumen.",
+               "Con {P} encima, {a} se nota, y mucho.",
+               "{P} en tu terreno: {a} pide protagonismo."],
+      ajuste:["{P} te pide un ajuste en {a}. Pequeño, pero hoy.",
+              "Un tornillo flojo en {a}: {P} te lo señala.",
+              "{P} te mueve el piso en {a}. Reacomódate y sigue.",
+              "Hoy toca reajustar {a}; {P} no acepta excusas."]
+    };
+    var HEADLINES = {
+      favorable:["{P} en {S} te hace {rel} y alumbra {area}: hoy el cielo te empuja a favor, no te hagas el difícil.",
+                 "Con {P} en {S} en {rel} a tu signo, {area} recibe viento a favor. Aprovéchalo antes de que cambie el clima.",
+                 "{P} desde {S} te guiña en {rel}: {area} es tu puerta de hoy, y está entreabierta."],
+      tenso:["{P} en {S} te hace {rel} y aprieta justo en {area}: día de examen, no de drama. Cabeza fría y lengua guardada… un rato.",
+             "La {rel} de {P} en {S} pone a prueba {area}. Lo que hoy te incomoda es exactamente lo que tenías que mirar.",
+             "{P} desde {S} en {rel} a tu signo: {area} viene con fricción. No dispares la primera flecha que se te ocurra."],
+      intenso:["{P} está en tu signo, en {S}, y manda sobre {area}: hoy no pasas desapercibido ni queriendo.",
+               "Con {P} de visita en {S}, tu propio signo, {area} sube el volumen. Úsalo, no lo desperdicies en ruido.",
+               "{P} en conjunción a tu signo desde {S}: {area} pide protagonismo y el cielo te lo concede por hoy."],
+      ajuste:["{P} en {S} te hace {rel} y te pide reajustar {area}: un tornillo flojo que hoy sí se nota.",
+              "El {rel} de {P} en {S} desacomoda {area}. Pequeño ajuste hoy, gran alivio mañana.",
+              "{P} desde {S} en {rel} a tu signo: {area} necesita que te reacomodes, no que te rindas."]
+    };
+    var OPEN_TEXT = [
+      "El cielo te abre {area}: {P} en {S} ({rel} a tu signo) mueve {tema} a tu favor. Lo que intentes hoy en ese terreno tiene empuje real, no solo buenas intenciones.",
+      "Tu puerta de hoy es {area}. {P} desde {S}, en {rel} a tu signo, pone {tema} de tu lado: pide, propone, acércate.",
+      "Donde hoy sí: {area}. La {rel} de {P} en {S} con tu signo hace que {tema} fluya; no lo dejes para mañana, que el cielo se mueve."
+    ];
+    var HARD_TEXT = [
+      "Donde hoy cuesta: {area}. {P} en {S} ({rel} a tu signo) tensa {tema}; no es castigo, es entrenamiento. Baja la velocidad ahí y no firmes nada con rabia.",
+      "El punto delicado es {area}: la {rel} de {P} en {S} con tu signo pone {tema} bajo presión. Respira, escucha dos veces y responde una.",
+      "Ojo con {area}. {P} desde {S}, en {rel} a tu signo, te examina en {tema}. Si hoy no sale, no fuerces: mañana el aspecto ya es otro."
+    ];
+
+    function dailyPhrase(idx, top){
+      /* La semilla avanza un paso cada día: ni con el mismo tránsito
+         se repite la frase de ayer. */
+      return fill(pick(PHRASES[top.rel.kind], dayNumber + idx * 3), top)
+        .replace("{rel}", top.rel.name);
+    }
+    function meter(idx, keys){
+      var list = transitsFor(idx), s = 55;
+      keys.forEach(function(k){
+        list.forEach(function(t){
+          if(t.body.key === k) s += t.rel.score * 6.5 * t.exactness;
+        });
+      });
+      return Math.max(18, Math.min(96, Math.round(s)));
+    }
+
+    var grid = $("signGrid"), oracle = $("oraculo"), cards = [];
+    showSign = function(i, scroll){
+      var s = SIGNS[i], list = transitsFor(i), top = list[0];
+      cards.forEach(function(b,j){
+        b.classList.toggle("active", j === i);
+        b.setAttribute("aria-pressed", j === i ? "true" : "false");
+      });
+      var open = null, hard = null;
+      list.forEach(function(t){
+        if(!open && (t.rel.kind === "favorable" || t.rel.kind === "intenso")) open = t;
+        if(!hard && (t.rel.kind === "tenso" || t.rel.kind === "ajuste")) hard = t;
+      });
+      if(!open) open = top;
+      if(!hard) hard = list[list.length - 1];
+      var headline = fill(pick(HEADLINES[top.rel.kind], dayNumber + i * 5), top)
+        .replace("{rel}", top.rel.name);
+      var moonT = null;
+      list.forEach(function(t){ if(t.body.key === "Moon") moonT = t; });
+      var moonLine2 = top.body.key === "Moon"
+        ? " Y la Luna, a " + moon.deg + "° de " + SIGNS[moon.sign].name + " con su " + phase[0] +
+          " (" + illum + "% iluminada), pone el clima emocional del día."
+        : " La Luna en " + SIGNS[moon.sign].name + " a " + moon.deg + "° (" + phase[0] + ", " +
+          illum + "% iluminada) activa " + HOUSE_AREA[moonT.house - 1] + ": ahí se te mueve el corazón hoy.";
+      var retroNote = function(t){
+        return t.body.retro ? " Y ojo: va retrógrado, así que revisa antes de estrenar o firmar." : "";
+      };
+      var transitRows = list.slice(0, 3).map(function(t){
+        return '<div class="transit-row"><span class="disc" style="--c:' + t.body.color + '" aria-hidden="true">' +
+          t.body.g + VS + '</span><p><b>' + ART[t.body.key] + ' en ' + SIGNS[t.body.sign].name + ' ' +
+          t.body.deg + '°' + (t.body.retro ? ' ℞' : '') + '</b> · <span class="rel ' + t.rel.kind + '">' +
+          t.rel.name + ' a tu signo</span> · activa ' + HOUSE_AREA[t.house - 1] +
+          ' (casa ' + t.house + ' solar).</p></div>';
+      }).join("");
+      var meters = [["Amor y deseo", meter(i, ["Venus","Moon","Mars"])],
+                    ["Dinero y trabajo", meter(i, ["Venus","Jupiter","Sun"])],
+                    ["Energía", meter(i, ["Sun","Mars","Moon"])]].map(function(m){
+        return '<div class="meter-row"><div class="meter-top"><span>' + m[0] +
+          '</span><span class="mv">' + m[1] + '%</span></div>' +
+          '<div class="meter-bar"><i style="width:' + m[1] + '%"></i></div></div>';
+      }).join("");
+      oracle.style.setProperty("--c", s.color);
+      oracle.innerHTML =
+        '<div class="fade">' +
+        '<div class="disc" aria-hidden="true"><span>' + s.g + VS + '</span></div>' +
+        '<h3>' + s.name + '</h3>' +
+        '<p class="meta">' + s.dates + ' · Elemento ' + s.el + '</p>' +
+        '<div><span class="daily-label">Tu lectura de hoy · ' + todayText + '</span></div>' +
+        '<p class="secret">' + headline + moonLine2 + '</p>' +
+        '<div class="transit-list">' + transitRows + '</div>' +
+        '<div class="oracle-grid">' +
+          '<div class="oracle-cell"><h4>✦ Lo que el cielo te abre hoy</h4><p>' +
+            fill(pick(OPEN_TEXT, dayNumber + i * 7), open).replace("{rel}", open.rel.name) + retroNote(open) + '</p></div>' +
+          '<div class="oracle-cell"><h4>☽ Lo que hoy te cuesta</h4><p>' +
+            fill(pick(HARD_TEXT, dayNumber + i * 11), hard).replace("{rel}", hard.rel.name) + retroNote(hard) + '</p></div>' +
+        '</div>' +
+        '<div class="meters" aria-label="Termómetro del día según los tránsitos">' + meters + '</div>' +
+        '<p class="essence-label">Tu esencia de siempre</p>' +
+        '<p class="secret essence">' + s.secret + '</p>' +
+        '<div class="oracle-grid">' +
+          '<div class="oracle-cell"><h4>✦ Su luz</h4><p>' + s.virtue + '</p></div>' +
+          '<div class="oracle-cell"><h4>☽ Su sombra</h4><p>' + s.shadow + '</p></div>' +
+        '</div>' +
+        '<div class="verdict"><div class="who">El veredicto del Cowboy</div><p>«' + s.verdict + '»</p></div>' +
+        '</div>';
+      if(scroll) oracle.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    };
+    SIGNS.forEach(function(s, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sign-card";
+      b.style.setProperty("--c", s.color);
+      b.setAttribute("aria-label", "Ver la lectura de hoy de " + s.name);
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML =
+        '<span class="disc" aria-hidden="true"><span>' + s.g + VS + '</span></span>' +
+        '<span class="nm">' + s.name + '</span>' +
+        '<span class="phrase">' + dailyPhrase(i, transitsFor(i)[0]) + '</span>' +
+        '<span class="rule" aria-hidden="true"></span>';
+      b.addEventListener("click", function(){ showSign(i, true); });
+      grid.appendChild(b);
+      cards.push(b);
+    });
+    showSign(8, false); /* Sagitario abre el oráculo */
   }
-  SIGNS.forEach(function(s,i){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "sign-card";
-    b.style.setProperty("--c", s.color);
-    b.setAttribute("aria-label", "Ver el oráculo de " + s.name);
-    b.setAttribute("aria-pressed","false");
-    b.innerHTML =
-      '<span class="disc" aria-hidden="true"><span>' + s.g + VS + '</span></span>' +
-      '<span class="nm">' + s.name + '</span>' +
-      '<span class="phrase">' + s.phrases[(dayOfYear + i) % s.phrases.length] + '</span>' +
-      '<span class="rule" aria-hidden="true"></span>';
-    b.addEventListener("click", function(){ showSign(i, true); });
-    grid.appendChild(b);
-    cards.push(b);
-  });
-  showSign(8, false); /* Sagitario abre el oráculo */
 
   /* ================= Buscador rápido de signo ================= */
   var daySel = $("day"), monthSel = $("month");
@@ -1189,6 +1469,8 @@
     }
     return lonFallback(key, date);
   }
+  initHoroscope(); /* con las efemérides ya definidas */
+
   function gmstDeg(date){
     if(window.Astronomy && window.Astronomy.SiderealTime){
       try { return norm360(window.Astronomy.SiderealTime(date)*15); } catch(err){}
