@@ -114,13 +114,34 @@
 
   /* ---------- Oráculo ---------- */
   .oracle{max-width:800px; margin:48px auto 0; background:var(--panel); border:1.5px solid var(--line);
-    border-radius:26px; padding:34px clamp(20px,5vw,44px); text-align:center; position:relative; overflow:hidden; scroll-margin-top:18px}
-  .oracle::before{content:""; position:absolute; inset:0 0 auto; height:7px; background:var(--c,#ffc21c)}
-  .oracle .disc{width:96px; height:96px; border-radius:50%; margin:4px auto 0; background:var(--c,#ffc21c);
-    display:flex; align-items:center; justify-content:center; box-shadow:inset 0 -8px 0 rgba(0,0,0,.18), 0 14px 30px rgba(0,0,0,.5)}
-  .oracle .disc span{font-size:2.9rem; color:#fff; line-height:1; font-weight:900}
-  .oracle h3{margin:14px 0 0; font-size:1.55rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:var(--c,#ffc21c)}
-  .oracle .meta{color:var(--muted); font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:.76rem; margin:6px 0 0}
+    border-radius:26px; padding:0; text-align:center; position:relative; overflow:hidden; scroll-margin-top:14px}
+  .oracle::before{content:""; position:absolute; inset:0 0 auto; height:7px; background:var(--c,#ffc21c); z-index:2}
+  .oracle-body{padding:30px clamp(20px,5vw,44px) 36px}
+  /* Video alegórico del signo: abre la sección, la predicción va debajo */
+  .sign-video{margin:0; position:relative; background:
+    radial-gradient(560px 420px at 50% 0%, rgba(70,90,220,.35), transparent 70%), #02040f}
+  .sign-video video{display:block; width:min(100%,480px); margin:0 auto; aspect-ratio:9/16;
+    max-height:84svh; object-fit:cover; background:#02040f}
+  .sign-video figcaption{position:absolute; left:0; right:0; bottom:0; padding:64px 18px 20px;
+    display:flex; flex-direction:column; align-items:center; gap:5px; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(2,4,20,.55) 45%, rgba(2,4,20,.92))}
+  .sign-video .sv-name{margin:0; font-family:"Caveat Brush",cursive; font-weight:400; line-height:.95;
+    font-size:clamp(2.6rem,10vw,3.8rem); color:#fff; text-shadow:0 3px 0 rgba(0,0,0,.35), 0 10px 34px rgba(0,0,0,.7)}
+  .sign-video .sv-name .g{color:var(--c,#ffc21c)}
+  .sign-video .sv-meta{margin:0; color:var(--soft); font-weight:800; letter-spacing:.14em;
+    text-transform:uppercase; font-size:.74rem; text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .sign-video .sv-hint{margin-top:11px; display:inline-flex; align-items:center; gap:8px;
+    background:linear-gradient(180deg,var(--yellow2),var(--yellow)); color:#141433; font-weight:900;
+    letter-spacing:.05em; text-transform:uppercase; font-size:.76rem; padding:9px 20px; border-radius:999px;
+    box-shadow:0 12px 28px rgba(0,0,0,.5); animation:hintBob 2.2s ease-in-out infinite}
+  .sign-video .sv-hint .arr{font-size:1rem; line-height:1}
+  @keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  @media (prefers-reduced-motion: reduce){ .sign-video .sv-hint{animation:none} }
+  /* Si el video del signo no carga, la sección queda sin video:
+     el nombre del signo encabeza y la predicción se ve igual debajo. */
+  .sign-video.no-video video{display:none}
+  .sign-video.no-video figcaption{position:static; padding:34px 18px 4px; background:none}
+  .sign-video.no-video .sv-hint{display:none}
   .oracle .secret{font-family:"Caveat",cursive; font-weight:700; font-size:clamp(1.7rem,5.4vw,2.15rem);
     line-height:1.2; color:#fff3cf; max-width:580px; margin:18px auto 0}
   .oracle-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px; text-align:left}
@@ -495,7 +516,7 @@
     <div class="sec-head">
       <h2>Horóscopo <span class="y">de hoy</span></h2>
       <div><span class="sec-band" id="todayBand2">Hoy</span></div>
-      <p>Lectura calculada con el cielo real de hoy: dónde están el Sol, la Luna y los planetas, y qué aspecto le hacen a tu signo. Mañana el cielo se mueve… y tu lectura también. Toca tu signo y el Cowboy te suelta la verdad completa, sin anestesia.</p>
+      <p>Lectura calculada con el cielo real de hoy: dónde están el Sol, la Luna y los planetas, y qué aspecto le hacen a tu signo. Mañana el cielo se mueve… y tu lectura también. Toca tu signo: primero aparece su video, y al deslizar hacia abajo el Cowboy te suelta la verdad completa, sin anestesia.</p>
     </div>
     <div class="sky-today" id="skyToday"></div>
     <div class="sign-grid" id="signGrid" role="group" aria-label="Elige tu signo"></div>
@@ -981,6 +1002,36 @@
      heart:"tu corazón necesita poesía, música y alguien que no te pida que seas menos sensible",
      mask:"pareces venir de otro mundo, dulce y distraído, como si escucharas una canción que nadie más oye"}
   ];
+  /* Video alegórico de cada signo (mismo orden que SIGNS), sin pista de
+     audio. Los datos del video y su portada NO van en este HTML: viven en
+     archivos externos videos/<slug>.js que la página pide bajo demanda al
+     abrir el oráculo de cada signo. Cada archivo define
+     window.SIGN_VIDEO['<slug>'] (data URI mp4) y
+     window.SIGN_POSTER['<slug>'] (data URI jpeg). */
+  var SIGN_SLUGS = ["aries","tauro","geminis","cancer","leo","virgo",
+                    "libra","escorpio","sagitario","capricornio","acuario","piscis"];
+  window.SIGN_VIDEO = window.SIGN_VIDEO || {};
+  window.SIGN_POSTER = window.SIGN_POSTER || {};
+  var signVideoPending = {}; /* slug -> [callbacks] mientras carga */
+  function loadSignVideo(slug, onReady, onFail){
+    if(window.SIGN_VIDEO[slug]){ onReady(); return; } /* ya cargó: se reutiliza */
+    if(signVideoPending[slug]){
+      signVideoPending[slug].push({ok:onReady, fail:onFail});
+      return;
+    }
+    var queue = signVideoPending[slug] = [{ok:onReady, fail:onFail}];
+    function settle(ok){
+      delete signVideoPending[slug];
+      if(script.parentNode) script.parentNode.removeChild(script);
+      queue.forEach(function(cb){ (ok ? cb.ok : cb.fail)(); });
+    }
+    var script = document.createElement("script");
+    script.src = "videos/" + slug + ".js";
+    script.async = true;
+    script.onload = function(){ settle(!!window.SIGN_VIDEO[slug]); };
+    script.onerror = function(){ settle(false); };
+    document.head.appendChild(script);
+  }
   var MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
   var DAYS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 
@@ -1242,7 +1293,8 @@
       return Math.max(18, Math.min(96, Math.round(s)));
     }
 
-    var grid = $("signGrid"), oracle = $("oraculo"), cards = [];
+    var grid = $("signGrid"), oracle = $("oraculo"), cards = [], signVideoObserver = null;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
     showSign = function(i, scroll){
       var s = SIGNS[i], list = transitsFor(i), top = list[0];
       cards.forEach(function(b,j){
@@ -1283,11 +1335,20 @@
           '<div class="meter-bar"><i style="width:' + m[1] + '%"></i></div></div>';
       }).join("");
       oracle.style.setProperty("--c", s.color);
+      var slug = SIGN_SLUGS[i];
       oracle.innerHTML =
         '<div class="fade">' +
-        '<div class="disc" aria-hidden="true"><span>' + s.g + VS + '</span></div>' +
-        '<h3>' + s.name + '</h3>' +
-        '<p class="meta">' + s.dates + ' · Elemento ' + s.el + '</p>' +
+        '<figure class="sign-video">' +
+          '<video muted loop playsinline ' +
+            'preload="' + (reduced || saveData ? "none" : "metadata") + '" ' +
+            'aria-label="Video alegórico de ' + s.name + '"></video>' +
+          '<figcaption>' +
+            '<h3 class="sv-name"><span class="g" aria-hidden="true">' + s.g + VS + '</span> ' + s.name + '</h3>' +
+            '<p class="sv-meta">' + s.dates + ' · Elemento ' + s.el + '</p>' +
+            '<span class="sv-hint">Desliza para tu predicción de hoy <span class="arr" aria-hidden="true">↓</span></span>' +
+          '</figcaption>' +
+        '</figure>' +
+        '<div class="oracle-body">' +
         '<div><span class="daily-label">Tu lectura de hoy · ' + todayText + '</span></div>' +
         '<p class="secret">' + headline + moonLine2 + '</p>' +
         '<div class="transit-list">' + transitRows + '</div>' +
@@ -1305,8 +1366,45 @@
           '<div class="oracle-cell"><h4>☽ Su sombra</h4><p>' + s.shadow + '</p></div>' +
         '</div>' +
         '<div class="verdict"><div class="who">El veredicto del Cowboy</div><p>«' + s.verdict + '»</p></div>' +
-        '</div>';
-      if(scroll) oracle.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+        '</div></div>';
+      /* El video del signo se pide bajo demanda (videos/<slug>.js) y, al
+         llegar, se asignan portada y fuente. Se reproduce en silencio y en
+         bucle solo mientras se ve; con movimiento reducido o ahorro de
+         datos, espera a que lo toquen. Si la carga falla, la sección se
+         muestra sin video pero con la predicción visible. */
+      var figure = oracle.querySelector(".sign-video");
+      var vid = figure ? figure.querySelector("video") : null;
+      if(signVideoObserver){ signVideoObserver.disconnect(); signVideoObserver = null; }
+      if(vid){
+        vid.muted = true;
+        loadSignVideo(slug, function(){
+          if(!vid.isConnected) return; /* ya se abrió otro signo */
+          if(window.SIGN_POSTER[slug]) vid.poster = window.SIGN_POSTER[slug];
+          vid.src = window.SIGN_VIDEO[slug];
+          vid.muted = true;
+          if(reduced || saveData){
+            vid.controls = true;
+          } else if("IntersectionObserver" in window){
+            signVideoObserver = new IntersectionObserver(function(entries){
+              entries.forEach(function(e){
+                if(e.isIntersecting){
+                  var p = vid.play();
+                  if(p && p.catch) p.catch(function(){});
+                } else {
+                  vid.pause();
+                }
+              });
+            }, {threshold: 0.35});
+            signVideoObserver.observe(vid);
+          } else {
+            var p2 = vid.play();
+            if(p2 && p2.catch) p2.catch(function(){});
+          }
+        }, function(){
+          if(figure.isConnected) figure.classList.add("no-video");
+        });
+      }
+      if(scroll) oracle.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
     };
     SIGNS.forEach(function(s, i){
       var b = document.createElement("button");
