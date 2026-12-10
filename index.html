@@ -220,6 +220,97 @@
   .el-bar i{display:block; height:100%; border-radius:99px; background:var(--c)}
   .copy-note{color:var(--muted); font-weight:700; font-size:.92rem; margin-top:14px; min-height:1.3em; text-align:center}
 
+  /* ---------- El amor / sinastría ---------- */
+  .love-panel{max-width:980px; margin:0 auto; background:var(--panel); border:1.5px solid var(--line);
+    border-radius:28px; padding:clamp(22px,5vw,40px); position:relative; overflow:hidden}
+  .love-panel::before{content:""; position:absolute; inset:0 0 auto; height:7px;
+    background:linear-gradient(90deg,#e91e63,#e75480,#ffc21c,#e75480,#7b4fd3)}
+  .love-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start}
+  .person-card{background:rgba(4,7,30,.55); border:1.5px solid rgba(231,84,128,.35); border-radius:22px; padding:22px}
+  .person-card.second{border-color:rgba(140,155,255,.4)}
+  .person-head{display:flex; align-items:center; gap:13px; margin-bottom:18px}
+  .person-head .heart-disc{width:52px; height:52px; flex:none; border-radius:50%; color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:1.45rem; font-weight:900;
+    background:linear-gradient(160deg,#e75480,#e91e63); box-shadow:inset 0 -6px 0 rgba(0,0,0,.2), 0 10px 22px rgba(0,0,0,.45)}
+  .person-card.second .heart-disc{background:linear-gradient(160deg,#7b4fd3,#29a8e0)}
+  .person-head h3{margin:0; font-family:"Caveat",cursive; font-weight:700; font-size:2rem; line-height:1; color:#ffd3e2}
+  .person-card.second .person-head h3{color:#cfe6ff}
+  .person-head p{margin:3px 0 0; color:var(--muted); font-weight:700; font-size:.88rem}
+  .person-fields{display:grid; grid-template-columns:1fr 1fr; gap:13px}
+  .person-fields .field.full{grid-column:1/-1}
+  .love-vs{display:flex; align-items:center; justify-content:center; gap:14px; margin:22px 0 4px;
+    font-family:"Caveat",cursive; font-weight:700; font-size:1.6rem; color:#ffe9a8; text-align:center}
+  .love-vs .heart{color:#ff7aa8; font-size:1.9rem; text-shadow:0 0 16px rgba(231,84,128,.75)}
+  .love-result{margin-top:42px}
+  .love-result[hidden]{display:none}
+  .couple-discs{display:flex; justify-content:center; align-items:center; gap:16px}
+  .couple-discs .disc{width:82px; height:82px; border-radius:50%; background:var(--c); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:2.5rem; font-weight:900;
+    box-shadow:inset 0 -8px 0 rgba(0,0,0,.18), 0 14px 30px rgba(0,0,0,.5)}
+  .couple-discs .heart{color:#ff7aa8; font-size:2.4rem; text-shadow:0 0 20px rgba(231,84,128,.8)}
+  .score-wrap{display:flex; flex-direction:column; align-items:center; margin-top:26px; text-align:center}
+  .score-ring{--p:50; width:190px; height:190px; border-radius:50%; position:relative;
+    background:conic-gradient(#e75480 calc(var(--p)*1%), rgba(140,155,255,.16) 0);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 22px 48px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.08)}
+  .score-ring::before{content:""; position:absolute; inset:14px; border-radius:50%; background:#0a1030;
+    box-shadow:inset 0 0 34px rgba(231,84,128,.25)}
+  .score-inner{position:relative; text-align:center; padding:0 18px}
+  .score-inner .pct{font-size:3.4rem; font-weight:900; line-height:1; color:#fff}
+  .score-inner .pct small{font-size:1.5rem; color:#ff9dbf}
+  .score-inner .lbl{margin-top:6px; color:var(--muted); font-size:.68rem; font-weight:900;
+    letter-spacing:.16em; text-transform:uppercase; line-height:1.45}
+  .love-verdict{font-family:"Caveat",cursive; font-weight:700; font-size:clamp(1.75rem,5.6vw,2.3rem);
+    line-height:1.22; color:#fff3cf; max-width:640px; margin:24px auto 0; text-align:center}
+  .love-sub{color:var(--soft); font-weight:600; line-height:1.6; max-width:660px; margin:14px auto 0; text-align:center}
+  .area-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 30px; max-width:760px; margin:32px auto 0}
+  .area-row{font-weight:800}
+  .area-top{display:flex; justify-content:space-between; gap:12px; margin-bottom:7px}
+  .area-top .an{color:#fff}
+  .area-top .av{color:#ff9dbf}
+  .area-bar{height:13px; border-radius:99px; background:rgba(140,155,255,.16); overflow:hidden}
+  .area-bar i{display:block; height:100%; border-radius:99px;
+    background:linear-gradient(90deg,#e91e63,#e75480,#ffc21c)}
+  .area-note{color:var(--muted); font-weight:600; font-size:.9rem; line-height:1.5; margin-top:7px}
+  .couple-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:36px; align-items:start}
+  .couple-card{background:rgba(4,7,30,.55); border:1.5px solid rgba(140,155,255,.22);
+    border-radius:22px; padding:24px; position:relative; overflow:hidden}
+  .couple-card::before{content:""; position:absolute; inset:0 0 auto; height:6px; background:var(--c)}
+  .couple-card h4{margin:0; font-family:"Caveat",cursive; font-weight:700; font-size:2rem; line-height:1.05; color:#fff}
+  .couple-card .born{color:var(--muted); font-weight:700; font-size:.9rem; line-height:1.55; margin:7px 0 12px}
+  .syn-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px; align-items:start}
+  .syn-card{background:rgba(4,7,30,.55); border:1.5px solid rgba(140,155,255,.22); border-radius:22px; padding:24px}
+  .syn-card.good{border-color:rgba(123,227,168,.4)}
+  .syn-card.hard{border-color:rgba(255,122,168,.45)}
+  .syn-card h4{margin:0 0 6px; font-family:"Caveat",cursive; font-weight:700; font-size:2rem; line-height:1.05}
+  .syn-card.good h4{color:#7be3a8}
+  .syn-card.hard h4{color:#ff9dbf}
+  .syn-list{list-style:none; margin:10px 0 0; padding:0}
+  .syn-list li{position:relative; padding:11px 0 11px 30px; border-bottom:1px solid rgba(140,155,255,.14);
+    color:var(--soft); font-weight:600; line-height:1.58}
+  .syn-list li:last-child{border-bottom:none}
+  .syn-list li::before{position:absolute; left:0; top:10px; font-weight:900}
+  .syn-card.good .syn-list li::before{content:"♥"; color:#ff7aa8}
+  .syn-card.hard .syn-list li::before{content:"✦"; color:var(--yellow)}
+  .syn-list b{color:#fff}
+  .syn-list .asp{color:var(--muted); font-size:.86rem; font-weight:800; letter-spacing:.04em}
+  .sacrifice-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px; align-items:start}
+  .sacrifice-card{background:linear-gradient(165deg,rgba(123,79,211,.28),rgba(4,7,30,.62));
+    border:1.5px solid rgba(201,167,255,.4); border-radius:22px; padding:24px; position:relative; overflow:hidden}
+  .sacrifice-card::before{content:""; position:absolute; inset:0 0 auto; height:6px; background:var(--c)}
+  .sacrifice-card .disc{width:58px; height:58px; border-radius:50%; background:var(--c); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:1.7rem; font-weight:900}
+  .sacrifice-card h4{margin:13px 0 0; font-size:1.05rem; font-weight:900; letter-spacing:.05em; text-transform:uppercase}
+  .sacrifice-card h4 span{color:#ffd3e2}
+  .sacrifice-card p{color:var(--soft); font-weight:600; line-height:1.62; margin:11px 0 0}
+  .sacrifice-card p b{color:#fff}
+  .pact{max-width:780px; margin:22px auto 0; background:rgba(4,7,30,.55);
+    border:1.5px dashed rgba(255,194,28,.55); border-radius:22px; padding:26px clamp(20px,4vw,34px)}
+  .pact h4{margin:0; text-align:center; font-family:"Caveat",cursive; font-weight:700; font-size:2.1rem; color:var(--yellow)}
+  .pact ol{margin:14px 0 0; padding-left:1.35em; color:var(--soft); font-weight:600; line-height:1.62}
+  .pact li{padding:5px 0}
+  .pact li b{color:#fff}
+
   /* ---------- Buscador rápido ---------- */
   .finder{max-width:760px; margin:0 auto; text-align:center; background:var(--panel);
     border:1.5px solid var(--line); border-radius:26px; padding:30px clamp(20px,5vw,40px)}
@@ -298,7 +389,9 @@
 
   @media (max-width:760px){
     .sign-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 8px}
-    .oracle-grid,.result-grid,.interp-grid,.rivals,.himno{grid-template-columns:1fr}
+    .oracle-grid,.result-grid,.interp-grid,.rivals,.himno,
+    .love-grid,.couple-grid,.syn-grid,.sacrifice-grid,.area-grid{grid-template-columns:1fr}
+    .couple-discs .disc{width:68px; height:68px; font-size:2.05rem}
     .himno img{min-height:0; height:320px; object-position:center 58%}
     .photo-strip{gap:9px}
     .photo-strip figcaption{font-size:1.08rem}
@@ -346,6 +439,7 @@
       <a href="#horoscopo">Horóscopo de hoy</a>
       <a href="#oraculo">El oráculo</a>
       <a href="#carta-natal">Carta natal</a>
+      <a href="#el-amor">El amor</a>
       <a href="#videos">Videos que explotaron</a>
       <a href="#rivalidades">Rivalidades</a>
     </nav>
@@ -443,6 +537,130 @@
       <p class="natal-note">Posiciones calculadas con efemérides astronómicas reales (astronomy-engine, modelo VSOP87) y casas Plácido. La hora se convierte a tiempo universal con la zona horaria histórica de tu lugar.</p>
 
       <div class="natal-result" id="natalResult" hidden></div>
+    </div>
+  </section>
+
+  <!-- EL AMOR -->
+  <section id="el-amor">
+    <div class="sec-head">
+      <h2>El <span class="y">amor</span></h2>
+      <div><span class="sec-band">Dos cartas, una verdad</span></div>
+      <p>Entrega los datos de nacimiento de dos personas, por separado. El Cowboy calcula la carta natal de cada una, cruza sus planetas y te dice qué probabilidades tiene esa relación, en qué pueden funcionar, en qué les va a costar… y qué tendría que sacrificar cada signo para que el amor dure.</p>
+    </div>
+
+    <div class="love-panel">
+      <form id="loveForm" novalidate>
+        <div class="love-grid">
+          <div class="person-card">
+            <div class="person-head">
+              <span class="heart-disc" aria-hidden="true">♥</span>
+              <div><h3>Primera persona</h3><p>Su fecha, su hora y su ciudad de nacimiento</p></div>
+            </div>
+            <div class="person-fields">
+              <div class="field full">
+                <label for="loveAName">Nombre (opcional)</label>
+                <input id="loveAName" type="text" autocomplete="off" placeholder="Ej.: Douglas">
+              </div>
+              <div class="field">
+                <label for="loveADay">Día</label>
+                <input id="loveADay" type="number" inputmode="numeric" min="1" max="31" placeholder="18">
+              </div>
+              <div class="field">
+                <label for="loveAMonth">Mes</label>
+                <select id="loveAMonth" class="love-month"></select>
+              </div>
+              <div class="field">
+                <label for="loveAYear">Año</label>
+                <input id="loveAYear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1990">
+              </div>
+              <div class="field">
+                <label for="loveATime">Hora de nacimiento</label>
+                <input id="loveATime" type="time" value="12:00">
+              </div>
+              <div class="field full">
+                <div class="toggle-row">
+                  <button class="toggle-btn love-unknown" type="button" data-person="A" aria-pressed="false">No sé su hora exacta</button>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="loveAPlace">Ciudad de nacimiento</label>
+                <div class="place-wrap">
+                  <input id="loveAPlace" type="text" autocomplete="off" placeholder="Escribe su ciudad… ej.: La Habana, Miami, Madrid">
+                  <ul class="place-results" id="loveAPlaceResults" hidden></ul>
+                </div>
+                <div class="place-status" id="loveAPlaceStatus" aria-live="polite">Busca cualquier ciudad o pueblo del mundo y elige el suyo de la lista.</div>
+              </div>
+            </div>
+            <details class="manual">
+              <summary>¿No aparece su lugar? Coordenadas a mano</summary>
+              <div class="manual-grid">
+                <div class="field"><label for="loveAMLat">Latitud</label><input id="loveAMLat" type="number" step="any" placeholder="23.13"></div>
+                <div class="field"><label for="loveAMLon">Longitud</label><input id="loveAMLon" type="number" step="any" placeholder="-82.38"></div>
+                <div class="field"><label for="loveAMOffset">UTC ± horas</label><input id="loveAMOffset" type="number" step="any" placeholder="-5"></div>
+              </div>
+            </details>
+          </div>
+
+          <div class="person-card second">
+            <div class="person-head">
+              <span class="heart-disc" aria-hidden="true">♥</span>
+              <div><h3>Segunda persona</h3><p>Su fecha, su hora y su ciudad de nacimiento</p></div>
+            </div>
+            <div class="person-fields">
+              <div class="field full">
+                <label for="loveBName">Nombre (opcional)</label>
+                <input id="loveBName" type="text" autocomplete="off" placeholder="Ej.: María">
+              </div>
+              <div class="field">
+                <label for="loveBDay">Día</label>
+                <input id="loveBDay" type="number" inputmode="numeric" min="1" max="31" placeholder="7">
+              </div>
+              <div class="field">
+                <label for="loveBMonth">Mes</label>
+                <select id="loveBMonth" class="love-month"></select>
+              </div>
+              <div class="field">
+                <label for="loveBYear">Año</label>
+                <input id="loveBYear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1993">
+              </div>
+              <div class="field">
+                <label for="loveBTime">Hora de nacimiento</label>
+                <input id="loveBTime" type="time" value="12:00">
+              </div>
+              <div class="field full">
+                <div class="toggle-row">
+                  <button class="toggle-btn love-unknown" type="button" data-person="B" aria-pressed="false">No sé su hora exacta</button>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="loveBPlace">Ciudad de nacimiento</label>
+                <div class="place-wrap">
+                  <input id="loveBPlace" type="text" autocomplete="off" placeholder="Escribe su ciudad… ej.: Ciudad de México, Bogotá, Sevilla">
+                  <ul class="place-results" id="loveBPlaceResults" hidden></ul>
+                </div>
+                <div class="place-status" id="loveBPlaceStatus" aria-live="polite">Busca cualquier ciudad o pueblo del mundo y elige el suyo de la lista.</div>
+              </div>
+            </div>
+            <details class="manual">
+              <summary>¿No aparece su lugar? Coordenadas a mano</summary>
+              <div class="manual-grid">
+                <div class="field"><label for="loveBMLat">Latitud</label><input id="loveBMLat" type="number" step="any" placeholder="19.43"></div>
+                <div class="field"><label for="loveBMLon">Longitud</label><input id="loveBMLon" type="number" step="any" placeholder="-99.13"></div>
+                <div class="field"><label for="loveBMOffset">UTC ± horas</label><input id="loveBMOffset" type="number" step="any" placeholder="-6"></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="love-vs"><span aria-hidden="true">✦</span><span>¿Se quedan o se sueltan?</span><span class="heart" aria-hidden="true">♥</span></div>
+        <div class="natal-actions">
+          <button class="btn btn-yellow" type="submit">♥ Calcular nuestro amor</button>
+        </div>
+      </form>
+      <p class="form-error" id="loveError" aria-live="polite"></p>
+      <p class="natal-note">Se calculan las dos cartas natales con efemérides reales y casas Plácido, y luego se cruzan los planetas de una con los de la otra (sinastría): Sol, Luna, Mercurio, Venus, Marte, Júpiter, Saturno y Ascendente. La hora importa: sin hora exacta no hay Ascendente y la Luna queda aproximada al mediodía.</p>
+
+      <div class="love-result" id="loveResult" hidden></div>
     </div>
   </section>
 
@@ -1465,6 +1683,595 @@
       utcText: utcDate.getUTCFullYear() + "-" + pad(utcDate.getUTCMonth()+1) + "-" + pad(utcDate.getUTCDate()) +
         " " + pad(utcDate.getUTCHours()) + ":" + pad(utcDate.getUTCMinutes())
     });
+  });
+
+  /* ============================================================
+     EL AMOR — sinastría entre dos cartas natales
+     ============================================================ */
+  var loveState = { A:{place:null, unknown:false}, B:{place:null, unknown:false} };
+
+  document.querySelectorAll(".love-month").forEach(function(sel){
+    MONTHS.forEach(function(m,i){
+      var o = document.createElement("option");
+      o.value = i+1; o.textContent = m.charAt(0).toUpperCase() + m.slice(1);
+      sel.appendChild(o);
+    });
+  });
+  document.querySelectorAll(".love-unknown").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-person");
+      loveState[key].unknown = !loveState[key].unknown;
+      btn.setAttribute("aria-pressed", loveState[key].unknown ? "true" : "false");
+      var time = $("love" + key + "Time");
+      time.disabled = loveState[key].unknown;
+      time.style.opacity = loveState[key].unknown ? "0.4" : "1";
+    });
+  });
+
+  /* Buscador de ciudad para cada persona (Open-Meteo, igual que en la carta natal) */
+  function setupLovePlace(key){
+    var input = $("love" + key + "Place"),
+        results = $("love" + key + "PlaceResults"),
+        status = $("love" + key + "PlaceStatus"),
+        timer = null, seq = 0;
+    function setStatus(msg, cls){
+      status.textContent = msg;
+      status.className = "place-status" + (cls ? " " + cls : "");
+    }
+    input.addEventListener("input", function(){
+      loveState[key].place = null;
+      var q = input.value.trim();
+      clearTimeout(timer);
+      if(q.length < 2){
+        results.hidden = true;
+        setStatus("Busca cualquier ciudad o pueblo del mundo y elige el suyo de la lista.");
+        return;
+      }
+      setStatus("Buscando «" + q + "» en el mapa del mundo…");
+      timer = setTimeout(function(){
+        var mySeq = ++seq;
+        var url = "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q)
+                + "&count=8&language=es&format=json";
+        fetch(url).then(function(r){
+          if(!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        }).then(function(data){
+          if(mySeq !== seq) return;
+          var found = (data && data.results) || [];
+          results.innerHTML = "";
+          if(!found.length){
+            results.hidden = true;
+            setStatus("No encontré «" + q + "». Prueba con la ciudad grande más cercana, o usa las coordenadas a mano.", "err");
+            return;
+          }
+          found.forEach(function(r){
+            var li = document.createElement("li");
+            var btn = document.createElement("button");
+            btn.type = "button";
+            var sub = [r.admin1, r.country].filter(Boolean).join(", ");
+            btn.innerHTML = esc(r.name) + '<span class="sub">' + esc(sub) +
+              " · " + r.latitude.toFixed(2) + "°, " + r.longitude.toFixed(2) + "° · " + esc(r.timezone || "") + "</span>";
+            btn.addEventListener("click", function(){
+              loveState[key].place = {
+                name: r.name, label: r.name + (sub ? ", " + sub : ""),
+                lat: r.latitude, lon: r.longitude, tz: r.timezone || "UTC"
+              };
+              input.value = loveState[key].place.label;
+              results.hidden = true;
+              setStatus("✓ " + loveState[key].place.label + " · lat " + r.latitude.toFixed(3) +
+                "°, lon " + r.longitude.toFixed(3) + "° · zona " + loveState[key].place.tz, "ok");
+            });
+            li.appendChild(btn);
+            results.appendChild(li);
+          });
+          results.hidden = false;
+          setStatus("Elige su lugar de la lista:");
+        }).catch(function(){
+          if(mySeq !== seq) return;
+          results.hidden = true;
+          setStatus("No pude buscar lugares ahora mismo. Revisa tu conexión o usa las coordenadas a mano.", "err");
+        });
+      }, 380);
+    });
+    document.addEventListener("click", function(ev){
+      if(!results.hidden && !ev.target.closest(".place-wrap")) results.hidden = true;
+    });
+  }
+  setupLovePlace("A");
+  setupLovePlace("B");
+
+  /* Lo que cada signo tendría que sacrificar en el amor (orden de SIGNS) */
+  var SACRIFICE = [
+    "la prisa por ganar cada discusión y el orgullo de nunca pedir perdón primero",
+    "la comodidad de que nada cambie y el control sobre cómo se hacen las cosas en casa",
+    "la salida fácil de cambiar de tema cuando la conversación duele, y un poco de tu necesidad de novedad constante",
+    "guardar cada herida con fecha y hora, y esperar que el otro adivine lo que necesitas sin decirlo",
+    "necesitar ser siempre el centro y el aplauso, para dejar que el otro también brille a tu lado",
+    "corregir a tu pareja como si fuera un proyecto por arreglar, y la manía de que todo salga perfecto",
+    "evitar el conflicto hasta explotar, y complacer a todos menos a ti",
+    "las pruebas de lealtad, el archivo de agravios y la necesidad de controlar lo que el otro siente",
+    "huir cuando la cosa se pone seria y disparar la verdad sin mirar dónde cae la flecha; tu libertad no puede ser excusa para no dar explicaciones",
+    "poner el trabajo antes que la persona y esconder el cariño detrás de la frialdad práctica",
+    "desaparecer en tu propio mundo sin avisar y tratar el compromiso como si fuera una jaula",
+    "querer salvar al otro, idealizarlo en vez de verlo, y esperar que te rescaten sin pedirlo"
+  ];
+
+  /* Textos por pareja de planetas: {A} dueño del primer planeta, {B} del segundo */
+  var PAIR_TEXT = {
+    "Sun|Sun":      ["{A} y {B} quieren brillar en la misma dirección: se reconocen como iguales y se empujan a crecer.",
+                     "Dos egos peleando por el mismo trono: si ninguno cede, cada desacuerdo se vuelve concurso de orgullo."],
+    "Sun|Moon":     ["El corazón de {B} entiende la esencia de {A} sin traducción: aquí hay hogar, no solo atracción.",
+                     "{A} brilla hacia un lado y el corazón de {B} necesita otra cosa: uno se siente no visto y el otro, no cuidado."],
+    "Sun|Mercury":  ["{B} pone en palabras lo que {A} es: se entienden rápido y se admiran la cabeza.",
+                     "La palabra de {B} toca el orgullo de {A}: bromas que caen mal y discusiones que escalan por el tono."],
+    "Sun|Venus":    ["{B} admira a {A} tal como es, y {A} florece con ese cariño: dulzura que se nota en público.",
+                     "El gusto de {B} choca con la identidad de {A}: uno siente que tiene que cambiar para ser querido."],
+    "Sun|Mars":     ["{B} enciende el motor de {A}: juntos tienen energía, deseo y ganas de comerse el mundo.",
+                     "El impulso de {B} pisa el orgullo de {A}: competencia, celos y peleas por quién manda."],
+    "Sun|Jupiter":  ["{B} le abre puertas y horizontes a {A}: esta pareja se siente más grande que la suma de los dos.",
+                     "Excesos compartidos y promesas más grandes que la realidad: cuidado con gastar y prometer de más."],
+    "Sun|Saturn":   ["{B} le da estructura y seriedad a {A}: no es romance de espuma, es compromiso que aguanta años.",
+                     "{B} puede sentirse como un juez para {A}: crítica, frialdad y la sensación de nunca dar la talla."],
+    "Sun|Asc":      ["{A} ilumina la imagen de {B}: se ven bien juntos y el mundo lo nota.",
+                     "La forma de ser de {A} incomoda la imagen de {B}: fricción en lo cotidiano y en cómo se presentan."],
+    "Moon|Moon":    ["Sienten parecido y se calman igual: el hogar emocional de ambos habla el mismo idioma.",
+                     "Necesitan cosas opuestas para sentirse seguros: lo que calma a uno, irrita al otro."],
+    "Moon|Mercury": ["{B} sabe nombrar lo que {A} siente: conversaciones que sanan en vez de herir.",
+                     "{B} analiza lo que {A} solo quería que le abrazaran: uno pide lógica, el otro pide consuelo."],
+    "Moon|Venus":   ["Cariño que se siente en el cuerpo: {B} endulza el corazón de {A} y hay ternura de sobra.",
+                     "El cariño de {B} no llega como {A} lo necesita: uno da flores, el otro esperaba presencia."],
+    "Moon|Mars":    ["El deseo de {B} despierta el corazón de {A}: pasión con emoción, no solo cuerpo.",
+                     "El impulso de {B} hiere la sensibilidad de {A}: reacciones rápidas, lágrimas y portazos."],
+    "Moon|Jupiter": ["{B} le devuelve la fe y la risa al corazón de {A}: juntos se sienten protegidos por la vida.",
+                     "Se consuelan tapando el problema con comida, gastos o planes: el exceso también cansa."],
+    "Moon|Saturn":  ["{B} le da seguridad y constancia al corazón de {A}: amor que se demuestra quedándose.",
+                     "{B} enfría lo que {A} siente: uno pide abrazo y recibe silencio o un sermón."],
+    "Moon|Asc":     ["{A} se siente en casa con la presencia de {B}: comodidad inmediata, como conocerse de antes.",
+                     "El humor de {A} se le nota demasiado a {B}: los estados de ánimo de uno marcan el clima de los dos."],
+    "Mercury|Mercury":["Piensan en la misma frecuencia: hablan horas, se ríen de lo mismo y resuelven hablando.",
+                     "Cada uno entiende otra cosa con las mismas palabras: malentendidos que se repiten si no se escuchan despacio."],
+    "Mercury|Venus":["{A} dice lo que {B} necesita oír, y lo dice bonito: piropos que sí llegan.",
+                     "Lo que {A} dice suena a crítica en los oídos de {B}: cuidado con el sarcasmo en días sensibles."],
+    "Mercury|Mars": ["Debate con chispa: se retan la mente y eso los mantiene despiertos.",
+                     "Discusiones que se calientan en segundos: palabras como flechas, y luego toca recoger heridos."],
+    "Mercury|Saturn":["{B} le da seriedad y orden a las ideas de {A}: planes que sí se cumplen.",
+                     "{B} suena a maestro regañón para {A}: uno se cierra y deja de contarle cosas."],
+    "Venus|Venus":  ["Aman parecido y disfrutan lo mismo: gustos, planes y forma de querer en sintonía.",
+                     "Quieren cosas distintas del amor: uno pide romance, el otro pide espacio, y ambos se sienten desatendidos."],
+    "Venus|Mars":   ["Química de manual: el amor de {A} enciende el deseo de {B}. Aquí hay fuego que no se finge.",
+                     "Atracción con fricción: se desean y se irritan en la misma semana; el juego puede volverse pelea."],
+    "Venus|Jupiter":["{B} hace sentir a {A} querido en grande: generosidad, viajes y celebración compartida.",
+                     "Amor de exceso: gastan, prometen y se perdonan todo… hasta que la cuenta llega."],
+    "Venus|Saturn": ["{B} toma en serio el amor de {A}: lealtad, constancia y planes a largo plazo.",
+                     "{B} enfría o limita el cariño de {A}: uno se siente poco querido y el otro, demasiado exigido."],
+    "Venus|Asc":    ["{B} ve hermoso a {A} y se lo hace sentir: atracción visible desde el primer día.",
+                     "El estilo de {A} no encaja con lo que {B} muestra al mundo: gustos que chocan en lo diario."],
+    "Mars|Mars":    ["Deseo y energía al mismo ritmo: se motivan, entrenan, emprenden y se desean sin freno.",
+                     "Dos motores acelerando a la vez: choques de carácter y peleas por tonterías que crecen."],
+    "Mars|Jupiter": ["{B} le da fe y tamaño a los impulsos de {A}: juntos se atreven a más.",
+                     "Se empujan a excesos: riesgos, gastos y discusiones en grande."],
+    "Mars|Saturn":  ["{B} le pone freno y dirección a la energía de {A}: pasión con disciplina, si hay respeto.",
+                     "{B} bloquea el impulso de {A}: frustración, frialdad en la cama o peleas de poder silenciosas."],
+    "Mars|Asc":     ["{A} despierta el cuerpo y las ganas de {B}: atracción física inmediata.",
+                     "La energía de {A} atropella a {B}: uno llega como huracán y el otro se defiende."],
+    "Jupiter|Saturn":["Fe con estructura: {A} sueña en grande y {B} pone los cimientos. Buen equipo para construir.",
+                     "Uno quiere expandirse y el otro apretar el cinturón: choque entre riesgo y seguridad."],
+    "Saturn|Asc":   ["{A} le da seriedad y respeto a la imagen de {B}: pareja que se ve sólida ante el mundo.",
+                     "{A} pesa sobre {B}: se siente juzgado o envejecido por la relación."],
+    "Asc|Asc":      ["Se presentan al mundo en la misma onda: ritmo de vida parecido desde el saludo.",
+                     "Ritmos de vida opuestos: uno amanece corriendo y el otro necesita su cueva. Ajuste diario obligatorio."]
+  };
+  var SYN_ORDER = ["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn","Asc"];
+  var SYN_WEIGHT = {
+    "Sun|Moon":10,"Moon|Moon":10,"Venus|Mars":12,"Moon|Venus":10,"Sun|Venus":9,
+    "Venus|Venus":8,"Mercury|Mercury":8,"Moon|Mars":8,"Moon|Saturn":8,"Venus|Saturn":8,
+    "Venus|Asc":8,"Sun|Sun":7,"Sun|Mars":7,"Sun|Saturn":7,"Sun|Asc":7,"Moon|Mercury":7,
+    "Moon|Asc":7,"Venus|Jupiter":7,"Mars|Asc":7,"Mars|Mars":6,"Mercury|Venus":6,
+    "Sun|Jupiter":6,"Moon|Jupiter":6,"Mars|Saturn":6,"Mercury|Mars":5,"Mars|Jupiter":5,
+    "Asc|Asc":5,"Sun|Mercury":5,"Mercury|Saturn":4,"Jupiter|Saturn":4,"Saturn|Asc":4
+  };
+  function clampLove(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  /* Calcula la carta de una persona del formulario de amor */
+  function collectPerson(key, fallbackName){
+    var prefix = "love" + key;
+    var name = $(prefix + "Name").value.trim() || fallbackName;
+    var day = parseInt($(prefix + "Day").value, 10);
+    var month = parseInt($(prefix + "Month").value, 10);
+    var year = parseInt($(prefix + "Year").value, 10);
+    var unknown = loveState[key].unknown;
+    var tp = ($(prefix + "Time").value || "12:00").split(":");
+    var hour = unknown ? 12 : parseInt(tp[0], 10);
+    var minute = unknown ? 0 : parseInt(tp[1] || "0", 10);
+
+    if(!(day >= 1 && day <= 31))
+      return {error: name + ": escribe su día de nacimiento, del 1 al 31.", focus: prefix + "Day"};
+    if(!(year >= 1900 && year <= 2100))
+      return {error: name + ": escribe su año de nacimiento completo, ej.: 1990.", focus: prefix + "Year"};
+    var probe = new Date(Date.UTC(year, month-1, day));
+    if(probe.getUTCFullYear() !== year || probe.getUTCMonth() !== month-1 || probe.getUTCDate() !== day)
+      return {error: name + ": esa fecha no existe en el calendario (" + day + " de " + MONTHS[month-1] + " de " + year + "). Revísala, que ni el amor inventa días.", focus: prefix + "Day"};
+
+    var mLat = parseFloat($(prefix + "MLat").value),
+        mLon = parseFloat($(prefix + "MLon").value),
+        mOff = parseFloat($(prefix + "MOffset").value);
+    var lat, lon, placeLabel, utcDate;
+    if(isFinite(mLat) && isFinite(mLon) && isFinite(mOff)){
+      if(mLat < -90 || mLat > 90 || mLon < -180 || mLon > 180)
+        return {error: name + ": las coordenadas están fuera del planeta (latitud −90 a 90, longitud −180 a 180).", focus: prefix + "MLat"};
+      lat = mLat; lon = mLon;
+      placeLabel = "lat " + lat.toFixed(3) + "°, lon " + lon.toFixed(3) + "° (UTC" + (mOff >= 0 ? "+" : "") + mOff + ")";
+      utcDate = new Date(Date.UTC(year, month-1, day, hour, minute) - mOff*3600000);
+    } else if(loveState[key].place){
+      var place = loveState[key].place;
+      lat = place.lat; lon = place.lon; placeLabel = place.label;
+      try { utcDate = localToUTC(year, month, day, hour, minute, place.tz); }
+      catch(e){ utcDate = new Date(Date.UTC(year, month-1, day, hour, minute)); }
+    } else {
+      return {error: name + ": falta su ciudad de nacimiento. Escríbela y elígela de la lista que aparece; sin lugar no hay Ascendente, y sin Ascendente el amor cojea.", focus: prefix + "Place"};
+    }
+
+    var houses = unknown ? null : placidus(utcDate, lat, lon);
+    var positions = PLANETS.map(function(p){
+      var lonP = planetLon(p.key, utcDate);
+      return {key:p.key, name:p.name, g:p.g, color:p.color, lon:lonP,
+              house: houses ? houseOf(lonP, houses.cusps) : null};
+    });
+    var byKey = {};
+    positions.forEach(function(p){ byKey[p.key] = p; });
+    var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+    return {
+      name: name, positions: positions, byKey: byKey, houses: houses,
+      unknownTime: unknown, placeLabel: placeLabel,
+      whenText: day + " de " + MONTHS[month-1] + " de " + year +
+        (unknown ? " (hora desconocida)" : ", " + pad(hour) + ":" + pad(minute) + " hora local")
+    };
+  }
+
+  function synBodies(person){
+    var bodies = SYN_ORDER.filter(function(k){ return k !== "Asc"; }).map(function(k){
+      var p = person.byKey[k];
+      return {key:k, name:p.name, g:p.g, lon:p.lon, owner:person.name};
+    });
+    if(person.houses){
+      bodies.push({key:"Asc", name:"Ascendente", g:"AC", lon:person.houses.asc, owner:person.name});
+    }
+    return bodies;
+  }
+
+  function synQuality(combo, angle){
+    if(angle === 120) return 1;
+    if(angle === 60) return 0.75;
+    if(angle === 150) return -0.45;
+    if(angle === 0){
+      if(combo === "Venus|Mars") return 1.15;
+      if(combo === "Moon|Saturn") return 0.15;
+      if(combo === "Mars|Mars") return 0.55;
+      if(combo.indexOf("Saturn") >= 0) return 0.35;
+      return 1;
+    }
+    if(angle === 90){
+      if(combo === "Venus|Mars") return -0.15;
+      if(combo.indexOf("Saturn") >= 0) return -1.1;
+      return -1;
+    }
+    /* oposición: en el amor, algunos polos se atraen */
+    if(combo === "Venus|Mars") return 0.65;
+    if(combo === "Sun|Moon") return 0.55;
+    if(combo === "Sun|Venus" || combo === "Moon|Venus") return 0.25;
+    if(combo === "Sun|Asc" || combo === "Venus|Asc") return 0.35;
+    if(combo.indexOf("Saturn") >= 0) return -0.9;
+    return -0.8;
+  }
+
+  function synCategory(combo){
+    if(combo.indexOf("Mercury") >= 0) return "comunicacion";
+    if(combo.indexOf("Saturn") >= 0 || combo.indexOf("Jupiter") >= 0 || combo === "Sun|Sun") return "compromiso";
+    if(combo === "Venus|Mars" || combo === "Venus|Venus" || combo === "Sun|Venus" ||
+       combo === "Sun|Mars" || combo === "Mars|Mars" || combo === "Venus|Asc" || combo === "Mars|Asc")
+      return "quimica";
+    return "corazon";
+  }
+
+  function elementScore(el1, el2){
+    if(el1 === el2) return 1;
+    var pair = [el1, el2].sort().join("|");
+    if(pair === "Aire|Fuego" || pair === "Agua|Tierra") return 0.8;
+    if(pair === "Fuego|Tierra" || pair === "Agua|Aire") return -0.35;
+    return -1; /* Fuego|Agua, Aire|Tierra */
+  }
+
+  function computeSynastry(a, b){
+    var bodiesA = synBodies(a), bodiesB = synBodies(b);
+    var contacts = [];
+    bodiesA.forEach(function(p){
+      bodiesB.forEach(function(q){
+        var sep = Math.abs(angDiff(p.lon, q.lon));
+        ASPECTS.forEach(function(asp){
+          var orbLimit = asp.orb;
+          var orb = Math.abs(sep - asp.angle);
+          if(orb > orbLimit) return;
+          /* orden canónico para buscar texto y peso */
+          var first = p, second = q;
+          if(SYN_ORDER.indexOf(q.key) < SYN_ORDER.indexOf(p.key)){ first = q; second = p; }
+          var combo = first.key + "|" + second.key;
+          var weight = SYN_WEIGHT[combo] || 3;
+          var quality = synQuality(combo, asp.angle);
+          var contribution = weight * quality * (1 - (orb/orbLimit)*0.5);
+          contacts.push({
+            combo: combo, aspect: asp, orb: orb, weight: weight,
+            quality: quality, contribution: contribution,
+            first: first, second: second,
+            category: synCategory(combo)
+          });
+        });
+      });
+    });
+    contacts.sort(function(x,y){ return Math.abs(y.contribution) - Math.abs(x.contribution); });
+
+    var total = 0;
+    var catTotals = {quimica:0, corazon:0, comunicacion:0, compromiso:0};
+    contacts.forEach(function(c){
+      total += c.contribution;
+      catTotals[c.category] += c.contribution;
+    });
+
+    /* elementos de Sol, Luna y Venus */
+    var elBonus = 0;
+    ["Sun","Moon","Venus"].forEach(function(k){
+      elBonus += elementScore(signOf(a.byKey[k].lon).el, signOf(b.byKey[k].lon).el);
+    });
+    elBonus = (elBonus/3) * 4;
+
+    /* planetas de uno cayendo en las casas del otro */
+    var overlayBonus = 0, overlayNotes = [];
+    function overlays(from, to){
+      if(!to.houses) return;
+      [["Sun","el Sol"],["Moon","la Luna"],["Venus","Venus"]].forEach(function(pair){
+        var house = houseOf(from.byKey[pair[0]].lon, to.houses.cusps);
+        var pts = {1:1, 4:1, 5:1.5, 7:2, 8:1, 10:0.5, 6:-0.5, 12:-1}[house] || 0;
+        overlayBonus += pts;
+        if(house === 7) overlayNotes.push({good:true, text:"<b>" + pair[1] + " de " + esc(from.name) + " cae en la casa 7 de " + esc(to.name) + "</b>, la casa de la pareja: " + esc(to.name) + " siente que " + esc(from.name) + " es «de los suyos», material de compromiso."});
+        if(house === 5) overlayNotes.push({good:true, text:"<b>" + pair[1] + " de " + esc(from.name) + " cae en la casa 5 de " + esc(to.name) + "</b>, la del romance y el juego: juntos se divierten como al principio, y eso no se compra."});
+        if(house === 8) overlayNotes.push({good:true, text:"<b>" + pair[1] + " de " + esc(from.name) + " cae en la casa 8 de " + esc(to.name) + "</b>, la de la intimidad profunda: aquí se comparten secretos, cuerpo y cuentas sin miedo."});
+        if(house === 12) overlayNotes.push({good:false, text:"<b>" + pair[1] + " de " + esc(from.name) + " cae en la casa 12 de " + esc(to.name) + "</b>, la de lo oculto: puede haber cosas no dichas que pesan. Hablar claro, o el silencio cobra."});
+      });
+    }
+    overlays(a, b);
+    overlays(b, a);
+    overlayBonus = clampLove(overlayBonus, -6, 6);
+
+    var score = Math.round(clampLove(63 + total*0.42 + elBonus + overlayBonus, 16, 97));
+    var areas = {};
+    Object.keys(catTotals).forEach(function(k){
+      areas[k] = Math.round(clampLove(63 + catTotals[k]*1.05, 14, 98));
+    });
+
+    var good = contacts.filter(function(c){ return c.contribution > 1.2; })
+                       .sort(function(x,y){ return y.contribution - x.contribution; });
+    var hard = contacts.filter(function(c){ return c.contribution < -1.2; })
+                       .sort(function(x,y){ return x.contribution - y.contribution; });
+    return {contacts:contacts, score:score, areas:areas, good:good, hard:hard, overlayNotes:overlayNotes};
+  }
+
+  function contactText(c){
+    var tpl = PAIR_TEXT[c.combo];
+    var body;
+    if(tpl){
+      body = (c.contribution >= 0 ? tpl[0] : tpl[1])
+        .replace("{A}", esc(c.first.owner)).replace("{B}", esc(c.second.owner));
+    } else {
+      body = (c.contribution >= 0
+        ? "El " + c.first.name + " de " + esc(c.first.owner) + " y el " + c.second.name + " de " + esc(c.second.owner) + " se apoyan: ahí la relación respira fácil."
+        : "El " + c.first.name + " de " + esc(c.first.owner) + " y el " + c.second.name + " de " + esc(c.second.owner) + " se rozan: punto de fricción que pide conversación, no silencio.");
+    }
+    return body + ' <span class="asp">(' + c.first.name + " de " + esc(c.first.owner) + " " +
+      c.aspect.name.toLowerCase() + " " + c.second.name + " de " + esc(c.second.owner) +
+      ", orbe " + c.orb.toFixed(1) + "°)</span>";
+  }
+
+  var AREA_INFO = {
+    quimica:      {name:"Química y deseo", note:"Venus y Marte cruzados: atracción, cuerpo y ganas de buscarse."},
+    corazon:      {name:"Corazón y hogar", note:"Sol y Luna cruzados: sentirse cuidado, entendido y en casa."},
+    comunicacion: {name:"Comunicación", note:"Mercurio cruzado: hablar, escucharse y resolver sin herirse."},
+    compromiso:   {name:"Compromiso y rumbo", note:"Saturno y Júpiter cruzados: aguante, planes y futuro compartido."}
+  };
+
+  function loveVerdict(score, a, b){
+    var names = esc(a.name) + " y " + esc(b.name);
+    if(score >= 85) return "«" + names + ": esto no es casualidad, es puntería del cielo. Cuídenlo, que flechas así no caen dos veces.»";
+    if(score >= 75) return "«" + names + ": hay amor del bueno aquí, del que aguanta tormentas si no se duermen en los laureles.»";
+    if(score >= 65) return "«" + names + ": funciona, y funciona bien… si cada uno suelta lo que le toca soltar. El amor no es magia: es puntería y paciencia.»";
+    if(score >= 55) return "«" + names + ": hay chispa y hay trabajo. Esta relación no se sostiene sola: se sostiene a propósito, todos los días.»";
+    if(score >= 45) return "«" + names + ": se gustan, pero el cielo les puso examen. Sin cambios reales, el desgaste gana; con ellos, la historia cambia.»";
+    return "«" + names + ": les voy a hablar claro, como siempre: así como están, cuesta arriba. No digo imposible — digo que sin sacrificio de los dos, no dura.»";
+  }
+
+  function personCardHTML(person){
+    var sun = person.byKey.Sun, moon = person.byKey.Moon,
+        venus = person.byKey.Venus, mars = person.byKey.Mars;
+    var sunSign = signOf(sun.lon);
+    function row(p, label){
+      var s = signOf(p.lon);
+      return '<div class="pos-row"><span class="pg" style="--c:' + s.color + '">' + p.g + VS + "</span>" +
+        '<span><span class="pn">' + label + '</span><br><span class="pd">' + s.g + VS + " " + s.name + " · " + s.el + "</span></span>" +
+        '<span class="ph">' + fmtDeg(p.lon) + (p.house ? "<small>Casa " + p.house + "</small>" : "") + "</span></div>";
+    }
+    var html = '<div class="couple-card" style="--c:' + sunSign.color + '">' +
+      "<h4>" + sunSign.g + VS + " " + esc(person.name) + "</h4>" +
+      '<p class="born">' + esc(person.whenText) + "<br>" + esc(person.placeLabel) +
+      (person.unknownTime ? "<br>Sin hora exacta: Ascendente fuera y Luna aproximada al mediodía." : "") + "</p>";
+    html += row(sun, "Sol · su esencia");
+    html += row(moon, "Luna · su corazón");
+    if(person.houses){
+      var ascSign = signOf(person.houses.asc);
+      html += '<div class="pos-row"><span class="pg" style="--c:' + ascSign.color + '">AC</span>' +
+        '<span><span class="pn">Ascendente · su portada</span><br><span class="pd">' + ascSign.g + VS + " " + ascSign.name + " · " + ascSign.el + '</span></span>' +
+        '<span class="ph">' + fmtDeg(person.houses.asc) + "<small>Casa 1</small></span></div>";
+    }
+    html += row(venus, "Venus · cómo ama");
+    html += row(mars, "Marte · cómo desea");
+    html += "</div>";
+    return html;
+  }
+
+  function sacrificeHTML(person, other, syn){
+    var sunSign = signOf(person.byKey.Sun.lon);
+    var sunIdx = SIGNS.indexOf(sunSign);
+    var venusSign = signOf(person.byKey.Venus.lon);
+    var secondSign = venusSign === sunSign ? signOf(person.byKey.Moon.lon) : venusSign;
+    var secondLabel = venusSign === sunSign ? "su Luna" : "su Venus";
+    /* su contacto más duro con la otra persona */
+    var worst = null;
+    syn.hard.forEach(function(c){
+      if(c.first.owner === person.name || c.second.owner === person.name){
+        if(!worst || c.contribution < worst.contribution) worst = c;
+      }
+    });
+    var html = '<div class="sacrifice-card" style="--c:' + sunSign.color + '">' +
+      '<div class="disc" aria-hidden="true">' + sunSign.g + VS + "</div>" +
+      "<h4>" + esc(person.name) + " · <span>" + sunSign.name + "</span></h4>" +
+      "<p>Como " + sunSign.name + ", para que esta relación dure tendría que sacrificar <b>" +
+        SACRIFICE[sunIdx] + "</b>.</p>" +
+      "<p>Y con " + secondLabel + " en " + secondSign.name + ", en el amor también le toca soltar <b>" +
+        SACRIFICE[SIGNS.indexOf(secondSign)] + "</b>, para que " + esc(other.name) +
+        " no sienta que ama contra una pared.</p>";
+    if(worst){
+      html += "<p>Su punto de examen con " + esc(other.name) + ": el " + worst.first.name + " de " +
+        esc(worst.first.owner) + " en " + worst.aspect.name.toLowerCase() + " con el " +
+        worst.second.name + " de " + esc(worst.second.owner) +
+        ". Ahí es donde el sacrificio se vuelve real, no de discurso.</p>";
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function pickContacts(list, max){
+    var picked = [], perCombo = {};
+    list.forEach(function(c){
+      if(picked.length >= max) return;
+      perCombo[c.combo] = (perCombo[c.combo] || 0) + 1;
+      if(perCombo[c.combo] > 2) return;
+      picked.push(c);
+    });
+    return picked;
+  }
+
+  var lastLoveSummary = "";
+  function renderLove(a, b, syn){
+    var box = $("loveResult");
+    var sunA = signOf(a.byKey.Sun.lon), sunB = signOf(b.byKey.Sun.lon);
+    var html = '<div class="fade">';
+    html += '<div class="result-head"><h3>' + esc(a.name) + ' <span class="y">♥</span> ' + esc(b.name) + "</h3>" +
+      '<p class="result-sub">' + sunA.g + VS + " " + sunA.name + " con " + sunB.g + VS + " " + sunB.name +
+      " · dos cartas calculadas y cruzadas planeta a planeta</p></div>";
+
+    html += '<div class="couple-discs" aria-hidden="true">' +
+      '<span class="disc" style="--c:' + sunA.color + '">' + sunA.g + VS + "</span>" +
+      '<span class="heart">♥</span>' +
+      '<span class="disc" style="--c:' + sunB.color + '">' + sunB.g + VS + "</span></div>";
+
+    html += '<div class="score-wrap">' +
+      '<div class="score-ring" style="--p:' + syn.score + '" role="img" aria-label="Probabilidad de que la relación funcione: ' + syn.score + ' por ciento">' +
+        '<div class="score-inner"><div class="pct">' + syn.score + "<small>%</small></div>" +
+        '<div class="lbl">Probabilidad de<br>que funcione</div></div></div>' +
+      '<p class="love-verdict">' + loveVerdict(syn.score, a, b) + "</p>" +
+      '<p class="love-sub">El porcentaje sale de cruzar los planetas de ambas cartas: la química de Venus y Marte, el corazón del Sol y la Luna, la palabra de Mercurio y el aguante de Saturno. Las estrellas inclinan, mi gente, pero quien decide quedarse son ustedes.</p></div>';
+
+    html += '<div class="area-grid">';
+    ["quimica","corazon","comunicacion","compromiso"].forEach(function(k){
+      html += '<div class="area-row"><div class="area-top"><span class="an">' + AREA_INFO[k].name +
+        '</span><span class="av">' + syn.areas[k] + '%</span></div>' +
+        '<div class="area-bar"><i style="width:' + syn.areas[k] + '%"></i></div>' +
+        '<div class="area-note">' + AREA_INFO[k].note + "</div></div>";
+    });
+    html += "</div>";
+
+    html += '<div class="couple-grid">' + personCardHTML(a) + personCardHTML(b) + "</div>";
+
+    var good = pickContacts(syn.good, 5);
+    var hard = pickContacts(syn.hard, 5);
+    var goodNotes = syn.overlayNotes.filter(function(n){ return n.good; });
+    var hardNotes = syn.overlayNotes.filter(function(n){ return !n.good; });
+
+    html += '<div class="syn-grid">';
+    html += '<div class="syn-card good"><h4>En qué pueden funcionar</h4><ul class="syn-list">';
+    if(good.length || goodNotes.length){
+      good.forEach(function(c){ html += "<li>" + contactText(c) + "</li>"; });
+      goodNotes.slice(0, Math.max(0, 5 - good.length)).forEach(function(n){ html += "<li>" + n.text + "</li>"; });
+    } else {
+      html += "<li>El cielo no les regaló aspectos fáciles: lo que construyan será mérito de ustedes, no de las estrellas. Y eso, bien hecho, vale doble.</li>";
+    }
+    html += "</ul></div>";
+
+    html += '<div class="syn-card hard"><h4>En qué les puede costar</h4><ul class="syn-list">';
+    if(hard.length || hardNotes.length){
+      hard.forEach(function(c){ html += "<li>" + contactText(c) + "</li>"; });
+      hardNotes.slice(0, Math.max(0, 5 - hard.length)).forEach(function(n){ html += "<li>" + n.text + "</li>"; });
+    } else {
+      html += "<li>Poca fricción en el cielo: el riesgo aquí no es pelear, es dormirse. La comodidad también apaga flechas si nadie aviva el fuego.</li>";
+    }
+    html += "</ul></div></div>";
+
+    html += '<div class="sec-head" style="margin:44px auto 0"><h2 style="font-size:clamp(2.2rem,7vw,3.2rem)">Lo que tendría que <span class="y">sacrificar cada uno</span></h2>' +
+      "<p>Porque amar no es solo sentir: es soltar la parte de tu signo que hiere al otro.</p></div>";
+    html += '<div class="sacrifice-grid">' + sacrificeHTML(a, b, syn) + sacrificeHTML(b, a, syn) + "</div>";
+
+    /* pacto según las áreas más débiles */
+    var weakest = Object.keys(syn.areas).sort(function(x,y){ return syn.areas[x]-syn.areas[y]; });
+    var pactByArea = {
+      quimica: "<b>Cuiden el deseo a propósito:</b> citas, juego y cuerpo no se dejan para «cuando haya tiempo», porque ese tiempo nunca llega solo.",
+      corazon: "<b>Digan lo que necesitan sin adivinanzas:</b> «hoy necesito abrazo, no consejos» salva más relaciones que mil flores.",
+      comunicacion: "<b>Regla de la palabra:</b> ningún tema serio con hambre, sueño o rabia encima. Se pausa, se respira y se retoma el mismo día.",
+      compromiso: "<b>Pongan el futuro en papel:</b> dinero, casa, tiempos y límites hablados en frío, antes de que la vida los hable en caliente."
+    };
+    html += '<div class="pact"><h4>El pacto del Cowboy para ustedes</h4><ol>' +
+      "<li>" + pactByArea[weakest[0]] + "</li>" +
+      "<li>" + pactByArea[weakest[1]] + "</li>" +
+      "<li><b>Una verdad por semana, sin flecha envenenada:</b> cada uno dice algo que le pesa, y el otro escucha sin defenderse. Así se queda el amor: hablando antes de explotar.</li>" +
+      "</ol></div>";
+
+    html += '<div class="cta-row"><button class="btn btn-yellow" type="button" id="copyLoveBtn">Copiar el veredicto de nuestro amor</button></div>' +
+      '<p class="copy-note" id="loveCopyNote" aria-live="polite"></p>';
+    html += "</div>";
+
+    box.innerHTML = html;
+    box.hidden = false;
+
+    function personLine(p){
+      return p.name + ": Sol en " + signOf(p.byKey.Sun.lon).name +
+        ", Luna en " + signOf(p.byKey.Moon.lon).name +
+        (p.houses ? ", Ascendente " + signOf(p.houses.asc).name : "") +
+        ", Venus en " + signOf(p.byKey.Venus.lon).name +
+        ", Marte en " + signOf(p.byKey.Mars.lon).name;
+    }
+    lastLoveSummary = "♥ El amor según Zodiac Cowboy: " + a.name + " + " + b.name + "\n" +
+      personLine(a) + "\n" + personLine(b) + "\n" +
+      "Probabilidad de que funcione: " + syn.score + "%\n" +
+      "Química " + syn.areas.quimica + "% · Corazón " + syn.areas.corazon +
+      "% · Comunicación " + syn.areas.comunicacion + "% · Compromiso " + syn.areas.compromiso + "%\n" +
+      "Calculado en la página de Zodiac Cowboy (@douglas_8912)";
+
+    $("copyLoveBtn").addEventListener("click", function(){
+      var note = $("loveCopyNote");
+      function done(){ note.textContent = "Veredicto copiado. Mándaselo a esa persona… si te atreves."; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(lastLoveSummary).then(done, function(){ note.textContent = lastLoveSummary; });
+      } else note.textContent = lastLoveSummary;
+    });
+
+    box.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+  }
+
+  $("loveForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = $("loveError");
+    err.textContent = "";
+    var a = collectPerson("A", "Primera persona");
+    if(a.error){ err.textContent = a.error; $(a.focus).focus(); return; }
+    var b = collectPerson("B", "Segunda persona");
+    if(b.error){ err.textContent = b.error; $(b.focus).focus(); return; }
+    renderLove(a, b, computeSynastry(a, b));
   });
 })();
 </script>
