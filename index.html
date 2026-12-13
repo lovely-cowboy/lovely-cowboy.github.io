@@ -3215,17 +3215,43 @@
        para todo el mundo. La clave se borra de la barra de
        direcciones en cuanto queda guardada la marca. */
     var owner = false;
+    var ownerActivated = false;
     try{
-      var params = new URLSearchParams(window.location.search);
-      if(params.get("cowboy") === "sinfiltros"){
+      /* La llave se acepta en la dirección de varias formas
+         (?cowboy=sinfiltros o #cowboy=sinfiltros, con mayúsculas
+         o puntuación pegada al copiar el enlace), porque algunos
+         navegadores y aplicaciones recortan o reordenan el enlace
+         al abrirlo y la clave exacta se perdía por el camino. */
+      var rawUrl = "";
+      try{
+        rawUrl = decodeURIComponent((window.location.search || "") +
+          "&" + (window.location.hash || ""));
+      }catch(e3){
+        rawUrl = (window.location.search || "") + "&" +
+          (window.location.hash || "");
+      }
+      if(/cowboy\s*=\s*sinfiltros/i.test(rawUrl) ||
+         /(?:^|[?&#])sinfiltros(?:$|[&#.,;:)\]])/i.test(rawUrl)){
         owner = true;
+        ownerActivated = true;
         try{ window.localStorage.setItem("zc-owner", "1"); }catch(e2){}
-        params.delete("cowboy");
-        var qs = params.toString();
-        window.history.replaceState(null, "",
-          window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+        /* Al entrar con la llave se limpia la tirada guardada:
+           la cruz anterior no se repinta ni bloquea, y se puede
+           tirar de inmediato aunque ya se hubiera tirado hoy. */
+        try{ window.localStorage.removeItem(KEY); }catch(e6){}
+        try{
+          var params = new URLSearchParams(window.location.search);
+          params.delete("cowboy");
+          var qs = params.toString();
+          var hash = window.location.hash || "";
+          if(/cowboy\s*=\s*sinfiltros/i.test(hash) ||
+             /^#sinfiltros/i.test(hash)) hash = "";
+          window.history.replaceState(null, "",
+            window.location.pathname + (qs ? "?" + qs : "") + hash);
+        }catch(e4){}
       } else {
-        owner = window.localStorage.getItem("zc-owner") === "1";
+        try{ owner = window.localStorage.getItem("zc-owner") === "1"; }
+        catch(e5){}
       }
     }catch(e){}
 
@@ -3456,6 +3482,12 @@
     }
 
     var reading = load();
+    if(ownerActivated){
+      /* Entrada con la llave: nada de restaurar la cruz anterior. */
+      reading = null;
+      memoryReading = null;
+      try{ window.localStorage.removeItem(KEY); }catch(e){}
+    }
 
     function renderCards(instant){
       cardBtns.forEach(function(btn, i){
@@ -3537,15 +3569,15 @@
         dealBtn.disabled = false;
         dealBtn.textContent = reading
           ? "✦ Tirar mis tres cartas otra vez" : "✦ Tirar mis tres cartas";
-        countdownEl.textContent = "modo Cowboy";
+        countdownEl.textContent = "Modo Cowboy activo · tiradas ilimitadas";
         var pendingOwner = reading
           ? reading.flipped.filter(function(f){ return !f; }).length : 0;
         statusEl.textContent = pendingOwner
-          ? "La cruz ya habló: toca cada carta para voltearla."
+          ? "La cruz ya habló: toca cada carta para voltearla. Y cuando quieras, tiras otra."
           : (reading
-            ? "Esa fue tu cruz de hoy. Léela con calma e interprétala a tu manera."
-            : "Tu tirada de hoy está esperando en la cruz.");
-      } else if(reading && left > 0){
+            ? "Esa fue tu última cruz. Léela con calma… y cuando quieras, tira otra: no tienes límite."
+            : "Tu cruz está esperando. Tira tus tres cartas cuando quieras.");
+      } else if(reading && left > 0 && !reading.owner){
         dealBtn.disabled = true;
         dealBtn.textContent = "Ya tiraste tus cartas de hoy";
         var next = new Date(reading.ts + DAY);
@@ -3558,8 +3590,12 @@
       } else if(reading){
         dealBtn.disabled = false;
         dealBtn.textContent = "✦ Tirar mis tres cartas otra vez";
-        countdownEl.innerHTML = "Ya pasaron las 24 horas: <b>la cruz se abre de nuevo</b>.";
-        statusEl.textContent = "Nueva vuelta al sol, nueva cruz. Cuando quieras, tira tus tres cartas.";
+        countdownEl.innerHTML = left > 0
+          ? "Modo Cowboy activo · tiradas ilimitadas"
+          : "Ya pasaron las 24 horas: <b>la cruz se abre de nuevo</b>.";
+        statusEl.textContent = left > 0
+          ? "Esa fue tu última cruz. Cuando quieras, tira otra: no tienes límite."
+          : "Nueva vuelta al sol, nueva cruz. Cuando quieras, tira tus tres cartas.";
       } else {
         dealBtn.disabled = false;
         dealBtn.textContent = "✦ Tirar mis tres cartas";
@@ -3569,7 +3605,7 @@
     }
 
     dealBtn.addEventListener("click", function(){
-      if(reading && remainingMs(reading) > 0 && !owner) return;
+      if(reading && remainingMs(reading) > 0 && !owner && !reading.owner) return;
       var pool = DECK.slice();
       for(var i = pool.length - 1; i > 0; i--){
         var j = Math.floor(Math.random() * (i + 1));
@@ -3577,6 +3613,7 @@
       }
       reading = {
         ts: Date.now(),
+        owner: owner ? true : false,
         cards: pool.slice(0, 3).map(function(card){
           return {id:card.id, reversed: Math.random() < 0.22};
         }),
