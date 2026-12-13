@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Caveat:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>:root{--bg-photo:none}
+
   :root{
     /* Paleta neón cósmica, como el cartel «HORÓSCOPO» de Douglas:
        fondo oscuro estrellado morado/azul, tarjetas con degradado
@@ -80,47 +81,59 @@
     max-height:min(84svh,760px); object-fit:cover; object-position:center 40%}
 
   /* ---------- Menú al pie de la foto ----------
-     Botones sencillos y de tamaño moderado, como las tarjetas del
+     Botones rectangulares en dos columnas, como las tarjetas del
      cartel: cada uno con su degradado intenso de color propio y
-     borde brillante tipo neón, conservando su imagen. El nombre va
-     en blanco, grande y en mayúsculas sobre una banda oscura, para
-     que el letrero se lea siempre. Todos visibles: no se desliza. */
+     borde brillante tipo neón, conservando su imagen a la
+     izquierda. El nombre va a la derecha, en blanco, grande y en
+     mayúsculas sobre una banda oscura, con espacio de sobra para
+     que el letrero se lea siempre sin recortarse. Todos visibles:
+     no se desliza. */
   .planet-menu{
     background:linear-gradient(180deg, rgba(38,14,88,.82), rgba(12,5,38,.90));
     border-top:2px solid rgba(217,70,239,.55); border-bottom:2px solid rgba(56,189,248,.45);
     box-shadow:0 16px 34px rgba(0,0,0,.5), 0 0 28px rgba(124,58,237,.35);
     padding:14px clamp(12px,3vw,28px) 16px;
   }
-  .planet-menu-inner{max-width:1280px; margin:0 auto;
-    display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
-  .planet-btn{flex:0 0 calc((100% - 100px)/11)}
+  .planet-menu-inner{max-width:880px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  /* Las redes sociales van siempre juntas y de últimas, en su
+     propio bloque al final del menú, nunca regadas entre los
+     demás botones. */
+  .planet-menu-inner.social-row{margin-top:12px}
+  /* Si el bloque principal queda impar, el último botón ocupa
+     las dos columnas para cerrar la fila sin hueco. */
+  .planet-menu-inner:not(.social-row) .planet-btn:last-child:nth-child(odd){
+    grid-column:1 / -1}
   .planet-btn{
     --b1:#7C3AED; --b2:#2A0A5E; --glow:rgba(168,85,247,.55);
-    aspect-ratio:.94; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+    min-height:clamp(78px,11vw,104px);
+    display:flex; flex-direction:row; align-items:stretch; justify-content:flex-start;
     gap:0; padding:0; overflow:hidden; text-decoration:none; text-align:center;
     background:linear-gradient(165deg,var(--b1) 0%,var(--b2) 100%);
     border:2px solid var(--b1); border-radius:16px;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 18px rgba(0,0,0,.28),
       0 6px 16px rgba(0,0,0,.45), 0 0 14px var(--glow);
     color:#FFFFFF; font-weight:900; line-height:1.15;
-    font-size:clamp(.68rem,1.35vw,.9rem); letter-spacing:.01em;
+    font-size:clamp(.82rem,3.8vw,1.25rem); letter-spacing:-.01em;
     transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
   }
   .planet-btn:hover{transform:translateY(-3px); border-color:#FFFFFF;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 18px rgba(0,0,0,.22),
       0 12px 24px rgba(0,0,0,.5), 0 0 24px var(--glow)}
   /* Color intenso propio de cada botón, como cada signo del cartel */
-  .planet-btn:nth-child(1){--b1:#D946EF; --b2:#4A044E; --glow:rgba(217,70,239,.55)}  /* Horóscopo */
-  .planet-btn:nth-child(2){--b1:#2563EB; --b2:#0A1E5E; --glow:rgba(59,130,246,.55)}  /* Oráculo */
-  .planet-btn:nth-child(3){--b1:#0891B2; --b2:#083344; --glow:rgba(34,211,238,.5)}   /* Carta natal */
-  .planet-btn:nth-child(4){--b1:#E11D63; --b2:#500724; --glow:rgba(244,63,110,.55)}  /* El amor */
-  .planet-btn:nth-child(5){--b1:#8B3DFF; --b2:#2E1065; --glow:rgba(167,110,255,.55)} /* Tarot */
-  .planet-btn:nth-child(6){--b1:#16A34A; --b2:#052E16; --glow:rgba(46,230,168,.45)}  /* Hechizos */
-  .planet-btn:nth-child(7){--b1:#1877F2; --b2:#0A2A6B; --glow:rgba(59,130,246,.55)}  /* Facebook */
-  .planet-btn:nth-child(8){--b1:#3F3F52; --b2:#050508; --glow:rgba(217,70,239,.45)}  /* TikTok */
-  .planet-btn:nth-child(9){--b1:#DC2626; --b2:#450A0A; --glow:rgba(239,68,68,.55)}   /* Rivalidades */
-  .planet-btn:nth-child(10){--b1:#D97706; --b2:#451A03; --glow:rgba(245,158,11,.5)}  /* Colaboraciones */
-  .planet-btn:nth-child(11){--b1:#0D9488; --b2:#042F2E; --glow:rgba(45,212,191,.5)}  /* Store */
+  .planet-btn.c-horoscopo{--b1:#D946EF; --b2:#4A044E; --glow:rgba(217,70,239,.55)}
+  .planet-btn.c-oraculo{--b1:#2563EB; --b2:#0A1E5E; --glow:rgba(59,130,246,.55)}
+  .planet-btn.c-carta{--b1:#0891B2; --b2:#083344; --glow:rgba(34,211,238,.5)}
+  .planet-btn.c-amor{--b1:#E11D63; --b2:#500724; --glow:rgba(244,63,110,.55)}
+  .planet-btn.c-tarot{--b1:#8B3DFF; --b2:#2E1065; --glow:rgba(167,110,255,.55)}
+  .planet-btn.c-hechizos{--b1:#16A34A; --b2:#052E16; --glow:rgba(46,230,168,.45)}
+  .planet-btn.c-rivalidades{--b1:#DC2626; --b2:#450A0A; --glow:rgba(239,68,68,.55)}
+  .planet-btn.c-collabs{--b1:#D97706; --b2:#451A03; --glow:rgba(245,158,11,.5)}
+  .planet-btn.c-store{--b1:#0D9488; --b2:#042F2E; --glow:rgba(45,212,191,.5)}
+  .planet-btn.c-facebook{--b1:#1877F2; --b2:#0A2A6B; --glow:rgba(59,130,246,.55)}
+  .planet-btn.c-tiktok{--b1:#3F3F52; --b2:#050508; --glow:rgba(217,70,239,.45)}
+  .planet-btn.c-instagram{--b1:#E1306C; --b2:#4A044E; --glow:rgba(225,48,108,.55)}
+  .planet-btn.c-youtube{--b1:#FF0033; --b2:#450A0A; --glow:rgba(255,0,51,.55)}
   .planet-btn:focus-visible{outline:3px solid var(--turq-deep); outline-offset:2px}
   .planet-btn .planet,.home-fab .planet{
     width:clamp(34px,5.2vw,52px); height:clamp(34px,5.2vw,52px); border-radius:50%;
@@ -145,20 +158,31 @@
   .planet-mars{background:radial-gradient(circle at 36% 32%,#FFC4A3,#E4572E 60%,#B23A1D)}
   .planet-uranus{background:radial-gradient(circle at 36% 32%,#D8F6F2,var(--turq) 58%,#1CA9A4)}
   .planet-pluto{background:radial-gradient(circle at 36% 32%,#EFE9FD,var(--lilac) 55%,#8B6FD8)}
-  .planet-btn .btn-media{height:56%; flex:none; display:flex; align-items:center;
+  .planet-btn .btn-media{flex:0 0 clamp(44px,30%,140px); display:flex; align-items:center;
     justify-content:center; overflow:hidden; position:relative}
   .planet-btn .btn-media::after{content:""; position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(180deg, transparent 55%, rgba(5,2,20,.45))}
+    background:linear-gradient(90deg, transparent 55%, rgba(5,2,20,.45))}
   .planet-btn .btn-photo{width:100%; height:100%; display:block; object-fit:cover;
     filter:saturate(1.15) contrast(1.05)}
   /* Letrero del botón: blanco, en mayúsculas y sobre banda oscura
      semitransparente con filo brillante, legible sobre cualquier
      imagen y cualquier color. */
-  .planet-btn .btn-label{flex:1; display:flex; align-items:center; justify-content:center;
-    padding:4px 3px; text-transform:uppercase; color:#FFFFFF;
-    background:linear-gradient(180deg, rgba(5,2,20,.38), rgba(5,2,20,.72));
-    border-top:2px solid rgba(255,255,255,.5);
+  .planet-btn .btn-label{flex:1; min-width:0; display:flex; align-items:center; justify-content:center;
+    padding:6px 5px; text-transform:uppercase; color:#FFFFFF;
+    background:linear-gradient(90deg, rgba(5,2,20,.38), rgba(5,2,20,.72));
+    border-left:2px solid rgba(255,255,255,.5);
     text-shadow:0 1px 2px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.65)}
+  /* «Horóscopo de hoy» es el letrero más largo y el magenta del
+     botón le quitaba contraste: va en dos líneas equilibradas,
+     sobre una banda oscura reforzada como la de los demás. Con
+     el botón rectangular en dos columnas ya tiene el mismo
+     tamaño de letra que el resto y nunca se recorta. */
+  .planet-btn.c-horoscopo .btn-label{flex-direction:column; gap:1px;
+    padding:6px 8px; line-height:1.12; letter-spacing:0;
+    background:linear-gradient(90deg, rgba(42,4,54,.92), rgba(16,1,24,.97));
+    border-left:2px solid rgba(240,171,252,.85);
+    text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.8)}
+  .planet-btn.c-horoscopo .btn-label span{white-space:nowrap}
   .planet-btn .store-icon{width:clamp(38px,5.2vw,54px); height:clamp(38px,5.2vw,54px);
     border-radius:50%; object-fit:cover; flex:none; background:#000000;
     border:2px solid rgba(255,255,255,.8); box-shadow:0 5px 12px rgba(0,0,0,.5), 0 0 12px var(--glow)}
@@ -168,15 +192,16 @@
   .planet-btn .social-disc svg{width:58%; height:58%; fill:#FFFFFF}
   .social-fb{background:linear-gradient(165deg,#2E8BF0,#1663C7)}
   .social-tt{background:linear-gradient(165deg,#2B2B33,#000000)}
-  @media (max-width:1020px){
-    .planet-btn{flex-basis:calc((100% - 50px)/6); font-size:.86rem}
-  }
+  .social-ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 28%,#D62976 55%,#962FBF 80%,#4F5BD5)}
+  .planet-btn .social-ig svg{fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round}
+  .planet-btn .social-ig svg .dot{fill:#FFFFFF; stroke:none}
+  .social-yt{background:linear-gradient(165deg,#FF2A2A,#C40000)}
   @media (max-width:600px){
     .planet-menu{padding:12px 12px 14px}
-    .planet-menu-inner{gap:8px}
-    .planet-btn{flex-basis:calc((100% - 24px)/4);
-      font-size:.72rem; border-radius:14px}
-    .planet-btn .store-icon,.planet-btn .social-disc{width:40px; height:40px}
+    .planet-menu-inner{gap:10px}
+    .planet-menu-inner.social-row{margin-top:10px}
+    .planet-btn{border-radius:14px}
+    .planet-btn .store-icon,.planet-btn .social-disc{width:44px; height:44px}
   }
 
   /* ---------- Botón Inicio fijo en la esquina ----------
@@ -1134,21 +1159,26 @@
 <!-- BIENVENIDA: foto a todo lo ancho y menú planetario al pie -->
   <header class="welcome" id="inicio">
     <figure class="welcome-photo">
-      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a1" alt="Douglas de esmoquin negro en el balcón de un castillo gótico, junto a una rueda zodiacal dorada, la luna llena y un cuervo">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a1" alt="Douglas de esmoquin y sombrero vaquero negro junto a un castillo gótico, la luna llena, un cuervo y el letrero de neón Cowboy's Horoscope">
     </figure>
-    <nav class="planet-menu" aria-label="Secciones de la página">
+    <nav class="planet-menu" aria-label="Secciones y redes sociales de la página">
       <div class="planet-menu-inner">
-        <a class="planet-btn" href="#horoscopo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a2" alt="" aria-hidden="true" style="object-position:center 16%"></span><span class="btn-label">Horóscopo de hoy</span></a>
-        <a class="planet-btn" href="#oraculo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a3" alt="" aria-hidden="true" style="object-position:center 58%"></span><span class="btn-label">El oráculo</span></a>
-        <a class="planet-btn" href="#carta-natal"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a4" alt="" aria-hidden="true" style="object-position:center 50%"></span><span class="btn-label">Carta natal</span></a>
-        <a class="planet-btn" href="#el-amor"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a5" alt="" aria-hidden="true" style="object-position:center 32%"></span><span class="btn-label">El amor</span></a>
-        <a class="planet-btn" href="#tarot"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a6" alt="" aria-hidden="true" style="object-position:center 38%"></span><span class="btn-label">Tarot</span></a>
-        <a class="planet-btn" href="#hechizos"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a7" alt="" aria-hidden="true" style="object-position:center 30%"></span><span class="btn-label">Hechizos</span></a>
-        <a class="planet-btn" href="https://www.facebook.com/zodiaccowboy" target="_blank" rel="noopener" aria-label="Facebook de Zodiac Cowboy (enlace externo)"><span class="btn-media"><span class="social-disc social-fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></span></span><span class="btn-label">Facebook</span></a>
-        <a class="planet-btn" href="https://www.tiktok.com/@douglas_8912" target="_blank" rel="noopener" aria-label="TikTok de Zodiac Cowboy (enlace externo)"><span class="btn-media"><span class="social-disc social-tt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.5 1.2 2.6 2.7 2.6 1.6 0 2.7-1.2 2.7-3V3h3z"/></svg></span></span><span class="btn-label">TikTok</span></a>
-        <a class="planet-btn" href="#rivalidades"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a8" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">Rivalidades</span></a>
-        <a class="planet-btn" href="#colaboraciones"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a9" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">Collabs</span></a>
-        <a class="planet-btn" href="https://art-animalesrojos.com/shop/" target="_blank" rel="noopener"><span class="btn-media"><img class="store-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a10" alt="" aria-hidden="true"></span><span class="btn-label">Store</span></a>
+        <a class="planet-btn c-horoscopo" href="#horoscopo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a2" alt="" aria-hidden="true" style="object-position:center 16%"></span><span class="btn-label"><span>Horóscopo</span> <span>de hoy</span></span></a>
+        <a class="planet-btn c-oraculo" href="#oraculo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a3" alt="" aria-hidden="true" style="object-position:center 58%"></span><span class="btn-label">El oráculo</span></a>
+        <a class="planet-btn c-carta" href="#carta-natal"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a4" alt="" aria-hidden="true" style="object-position:center 50%"></span><span class="btn-label">Carta natal</span></a>
+        <a class="planet-btn c-amor" href="#el-amor"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a5" alt="" aria-hidden="true" style="object-position:center 32%"></span><span class="btn-label">El amor</span></a>
+        <a class="planet-btn c-tarot" href="#tarot"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a6" alt="" aria-hidden="true" style="object-position:center 38%"></span><span class="btn-label">Tarot</span></a>
+        <a class="planet-btn c-hechizos" href="#hechizos"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a7" alt="" aria-hidden="true" style="object-position:center 30%"></span><span class="btn-label">Hechizos</span></a>
+        <a class="planet-btn c-rivalidades" href="#rivalidades"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a8" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">Rivalidades</span></a>
+        <a class="planet-btn c-collabs" href="#colaboraciones"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a9" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">Collabs</span></a>
+        <a class="planet-btn c-store" href="https://art-animalesrojos.com/shop/" target="_blank" rel="noopener"><span class="btn-media"><img class="store-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a10" alt="" aria-hidden="true"></span><span class="btn-label">Store</span></a>
+      </div>
+      <!-- Redes sociales: siempre juntas y de últimas -->
+      <div class="planet-menu-inner social-row">
+        <a class="planet-btn c-facebook" href="https://www.facebook.com/zodiaccowboy" target="_blank" rel="noopener" aria-label="Facebook de Zodiac Cowboy (enlace externo)"><span class="btn-media"><span class="social-disc social-fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></span></span><span class="btn-label">Facebook</span></a>
+        <a class="planet-btn c-tiktok" href="https://www.tiktok.com/@douglas_8912" target="_blank" rel="noopener" aria-label="TikTok de Zodiac Cowboy (enlace externo)"><span class="btn-media"><span class="social-disc social-tt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.5 1.2 2.6 2.7 2.6 1.6 0 2.7-1.2 2.7-3V3h3z"/></svg></span></span><span class="btn-label">TikTok</span></a>
+        <a class="planet-btn c-instagram" href="https://www.instagram.com/zodiac_cowboy26" target="_blank" rel="noopener" aria-label="Instagram de Zodiac Cowboy (enlace externo)"><span class="btn-media"><span class="social-disc social-ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.2" cy="6.8" r="1.1"/></svg></span></span><span class="btn-label">Instagram</span></a>
+        <a class="planet-btn c-youtube" href="https://www.youtube.com/@zodiac_cowboy_oficial" target="_blank" rel="noopener" aria-label="YouTube de Zodiac Cowboy (enlace externo)"><span class="btn-media"><span class="social-disc social-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></span></span><span class="btn-label">YouTube</span></a>
       </div>
     </nav>
   </header>
