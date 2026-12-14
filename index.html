@@ -1138,6 +1138,52 @@
     .sign-card,.btn,.wheel-sign-video,.planet-btn,.home-fab{transition:none}
     .fade{animation:none}
   }
+/* ---------- Botón de música de fondo ----------
+     Pequeño pero bien visible, fijo en la esquina inferior
+     izquierda (el botón Inicio vive en la derecha), presente en
+     el inicio y dentro de todas las secciones. Mismo estilo neón
+     que el resto: encendido brilla en magenta/turquesa; apagado
+     se atenúa y la nota lleva una raya diagonal. */
+  .music-fab{
+    position:fixed; left:16px; z-index:1000;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:56px; height:56px; min-height:56px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1px; padding:4px 2px; text-align:center;
+    background:linear-gradient(165deg,#D946EF 0%,#4A044E 100%);
+    border:2px solid #F0ABFC; border-radius:16px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
+      0 12px 26px rgba(0,0,0,.55), 0 0 18px rgba(217,70,239,.55);
+    color:#FFFFFF; font-weight:900; font-size:.58rem; line-height:1.1;
+    text-transform:uppercase; letter-spacing:.04em;
+    text-shadow:0 1px 3px rgba(0,0,0,.85);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease,
+      filter .3s ease, opacity .3s ease;
+  }
+  .music-fab svg{width:24px; height:24px; fill:#FFFFFF; display:block;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+  .music-fab .music-slash{stroke:#5EE7FF; stroke-width:2.6; stroke-linecap:round;
+    opacity:1; transition:opacity .25s ease}
+  .music-fab.is-on{border-color:#5EE7FF;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),
+      0 12px 26px rgba(0,0,0,.55), 0 0 22px rgba(46,230,224,.65)}
+  .music-fab.is-on .music-slash{opacity:0}
+  .music-fab:not(.is-on){filter:saturate(.35) brightness(.75); opacity:.88}
+  .music-fab:hover{transform:translateY(-3px); border-color:#FFFFFF}
+  .music-fab:active{transform:translateY(0) scale(.96)}
+  .music-fab:focus-visible{outline:3px solid var(--turq-deep); outline-offset:2px}
+  @keyframes music-loading{from{transform:scale(1)} to{transform:scale(1.09)}}
+  .music-fab.is-loading{animation:music-loading .55s ease-in-out infinite alternate}
+  @media (max-width:600px){
+    .music-fab{left:12px; width:52px; height:52px; min-height:52px; border-radius:14px;
+      bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .music-fab svg{width:22px; height:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .music-fab{transition:none}
+    .music-fab.is-loading{animation:none}
+  }
+  @media print{ .music-fab{display:none} }
 </style>
 </head>
 <body>
@@ -1155,6 +1201,15 @@
   <a class="home-fab" href="#inicio" aria-label="Inicio: volver a la página principal">
     <span class="planet planet-jupiter" aria-hidden="true">♃&#xFE0E;</span><span>Inicio</span>
   </a>
+<!-- BOTÓN DE MÚSICA: fijo en la esquina inferior izquierda,
+     visible en el inicio y dentro de todas las secciones.
+     Activa o desactiva la canción de fondo en bucle. -->
+  <button class="music-fab" id="musicFab" type="button" aria-pressed="false"
+    aria-label="Activar música de fondo" title="Activar música de fondo">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/><line class="music-slash" x1="3.5" y1="20.5" x2="20.5" y2="3.5"/></svg>
+    <span>Audio</span>
+  </button>
+
 
 <!-- BIENVENIDA: foto a todo lo ancho y menú planetario al pie -->
   <header class="welcome" id="inicio">
@@ -4955,10 +5010,10 @@
 })();
 </script>
 <script data-goatcounter="https://zodiac-cowboy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets-data/img-1.js"></script>
-<script src="assets-data/img-2.js"></script>
-<script src="assets-data/bg-1.js"></script>
-<script src="assets-data/bg-2.js"></script>
+<script src="assets-data/img-1.js?v=20261213b"></script>
+<script src="assets-data/img-2-v2.js"></script>
+<script src="assets-data/bg-1.js?v=20261213b"></script>
+<script src="assets-data/bg-2.js?v=20261213b"></script>
 <script>
 (function(){
   var A=window.PAGE_ASSETS||{};
@@ -4970,6 +5025,161 @@
     var parts=window.BG_VIDEO_PARTS||[];
     if(parts.length){var so=document.getElementById('bgSource'); if(so){so.src='data:video/mp4;base64,'+parts.join(''); v.load(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});}}
   }
+})();
+</script>
+<script>
+/* ============================================================
+   MÚSICA DE FONDO
+   La canción de Douglas suena en bucle mientras se navega. Los
+   navegadores bloquean el audio con sonido sin interacción, así
+   que arranca con el primer toque, clic o tecla del visitante
+   en cualquier parte de la página, o al pulsar el botón de
+   audio. Si el visitante la desactiva con el botón, no vuelve
+   a arrancar sola con toques posteriores: solo con el botón.
+   El audio no va incrustado en la página: vive aparte, en tres
+   archivos de datos del mismo sitio (audio/fondo-1.js,
+   audio/fondo-2.js y audio/fondo-3.js) que se cargan diferidos
+   solo cuando la música va a sonar por primera vez, nunca al
+   cargar la página. Cada archivo deja su parte en
+   window.FONDO_AUDIO_PARTS y las tres, unidas en orden, forman
+   el data URI completo de la canción. Si la carga falla (por
+   ejemplo en una vista previa donde esos archivos no existen),
+   el botón queda visible, la página sigue funcionando sin
+   romperse y se puede reintentar pulsando el botón.
+   ============================================================ */
+(function(){
+  "use strict";
+  var btn = document.getElementById("musicFab");
+  if(!btn) return;
+
+  /* mode: "waiting" = lista para arrancar con el primer toque;
+     "on" = sonando (o cargando para sonar); "off" = desactivada
+     por el visitante, no rearranca sola. */
+  var mode = "waiting";
+  var audio = null;
+  var loading = null;
+  var resumeOnVisible = false;
+
+  function paint(){
+    var on = mode === "on";
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    var label = on ? "Desactivar música de fondo" : "Activar música de fondo";
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  }
+
+  function loadPart(src){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ reject(new Error(src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  /* Carga diferida de las tres partes y armado de la canción.
+     Solo se llama cuando la música va a sonar por primera vez. */
+  function loadSong(){
+    if(audio) return Promise.resolve(audio);
+    if(loading) return loading;
+    btn.classList.add("is-loading");
+    window.FONDO_AUDIO_PARTS = window.FONDO_AUDIO_PARTS || [];
+    loading = Promise.all([
+      loadPart("audio/fondo-1.js"),
+      loadPart("audio/fondo-2.js"),
+      loadPart("audio/fondo-3.js")
+    ]).then(function(){
+      var parts = window.FONDO_AUDIO_PARTS || [];
+      if(typeof parts[0] !== "string" || !parts[0] ||
+         typeof parts[1] !== "string" || !parts[1] ||
+         typeof parts[2] !== "string" || !parts[2]){
+        throw new Error("audio incompleto");
+      }
+      var el = new Audio();
+      el.loop = true;
+      el.preload = "auto";
+      el.volume = 0.8;
+      el.src = "data:audio/mpeg;base64," + parts[0] + parts[1] + parts[2];
+      audio = el;
+      return audio;
+    }).then(function(el){
+      btn.classList.remove("is-loading");
+      loading = null;
+      return el;
+    }, function(err){
+      btn.classList.remove("is-loading");
+      loading = null;
+      throw err;
+    });
+    return loading;
+  }
+
+  function start(){
+    mode = "on";
+    paint();
+    loadSong().then(function(el){
+      if(mode !== "on") return; /* la desactivaron mientras cargaba */
+      var p = el.play();
+      if(p && p.catch){
+        p.catch(function(){
+          /* El navegador aún no deja sonar: queda en espera del
+             próximo toque. Si ya la desactivaron, no se toca. */
+          if(mode === "on" && el.paused){ mode = "waiting"; paint(); }
+        });
+      }
+    }).catch(function(){
+      /* Sin archivos de audio (vista previa) o carga fallida: la
+         página sigue igual y el botón permite reintentar. */
+      if(mode === "on"){ mode = "off"; paint(); }
+    });
+  }
+
+  function stop(){
+    mode = "off";
+    resumeOnVisible = false;
+    if(audio) audio.pause();
+    paint();
+  }
+
+  btn.addEventListener("click", function(){
+    if(mode === "on") stop();
+    else start();
+  });
+
+  /* Primer toque, clic o tecla en cualquier parte (menos el
+     propio botón, que ya alterna por su cuenta): arranca la
+     música. Una vez desactivada con el botón, esto ya no la
+     vuelve a encender. */
+  function firstTouch(ev){
+    if(mode !== "waiting") return;
+    if(ev.target && ev.target.closest && ev.target.closest("#musicFab")) return;
+    start();
+  }
+  document.addEventListener("pointerdown", firstTouch, {passive:true});
+  document.addEventListener("keydown", firstTouch);
+
+  /* Al salir de la pestaña la canción se pausa y al volver
+     sigue donde iba, solo si estaba encendida. */
+  document.addEventListener("visibilitychange", function(){
+    if(!audio) return;
+    if(document.hidden){
+      if(mode === "on" && !audio.paused){
+        resumeOnVisible = true;
+        audio.pause();
+      }
+    } else if(resumeOnVisible){
+      resumeOnVisible = false;
+      if(mode === "on"){
+        var p = audio.play();
+        if(p && p.catch) p.catch(function(){});
+      }
+    }
+  });
+
+  paint();
 })();
 </script>
 </body>
