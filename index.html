@@ -28,7 +28,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Caveat:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>:root{--bg-photo:none}
-
   :root{
     /* Paleta neón cósmica, como el cartel «HORÓSCOPO» de Douglas:
        fondo oscuro estrellado morado/azul, tarjetas con degradado
@@ -133,9 +132,20 @@
 
 .planet-btn.c-dormir{--b1:#4F46E5; --b2:#1E1B4B; --glow:rgba(99,102,241,.55)}
 
-/* Store y Música para dormir: cada uno a todo el ancho de su fila */
-.planet-menu-inner:not(.social-row) .planet-btn.c-store,
+/* Música para dormir: a todo el ancho de su fila. Tienda: botón
+   cuadrado pegado a la izquierda, en su propia fila entre
+   Música para dormir y las redes sociales. */
 .planet-menu-inner:not(.social-row) .planet-btn.c-dormir{grid-column:1 / -1}
+.planet-btn.c-store{grid-column:1; justify-self:start;
+  width:min(100%,190px); aspect-ratio:1 / 1; min-height:0;
+  flex-direction:column}
+.planet-btn.c-store .btn-media{flex:1 1 auto; width:100%}
+.planet-btn.c-store .btn-media::after{
+  background:linear-gradient(180deg, transparent 55%, rgba(5,2,20,.45))}
+.planet-btn.c-store .store-icon{width:clamp(72px,18vw,96px);
+  height:clamp(72px,18vw,96px)}
+.planet-btn.c-store .btn-label{flex:none; width:100%; padding:10px 6px;
+  border-left:none; border-top:2px solid rgba(255,255,255,.5)}
   .planet-btn.c-facebook{--b1:#1877F2; --b2:#0A2A6B; --glow:rgba(59,130,246,.55)}
   .planet-btn.c-tiktok{--b1:#3F3F52; --b2:#050508; --glow:rgba(217,70,239,.45)}
   .planet-btn.c-instagram{--b1:#E1306C; --b2:#4A044E; --glow:rgba(225,48,108,.55)}
@@ -1285,7 +1295,11 @@
       object-fit:contain; border-radius:24px;
       border:2px solid rgba(217,70,239,.55);
       box-shadow:0 26px 60px rgba(0,0,0,.55), 0 0 34px rgba(124,58,237,.30)}
+    /* El panel del menú va casi transparente (5% de opacidad):
+       las franjas laterales junto a los botones dejan ver el
+       video de fondo, y los botones conservan su color. */
     .planet-menu{max-width:1120px; margin:18px auto 0; border-radius:24px;
+      background:linear-gradient(180deg, rgba(38,14,88,.05), rgba(12,5,38,.05));
       border:2px solid rgba(168,110,255,.55); padding:18px}
     .planet-menu-inner{max-width:780px; gap:12px}
     .planet-menu-inner.social-row{margin-top:12px}
@@ -1412,16 +1426,16 @@
     </figure>
     <nav class="planet-menu" aria-label="Secciones y redes sociales de la página">
       <div class="planet-menu-inner">
-        <a class="planet-btn c-horoscopo" href="#horoscopo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a2" alt="" aria-hidden="true" style="object-position:center 16%"></span><span class="btn-label"><span>Horóscopo</span> <span>de hoy</span></span></a>
+        <a class="planet-btn c-horoscopo" href="#horoscopo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a2" alt="" aria-hidden="true" style="object-position:center 20%"></span><span class="btn-label"><span>Horóscopo</span> <span>de hoy</span></span></a>
         <a class="planet-btn c-oraculo" href="#oraculo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a3" alt="" aria-hidden="true" style="object-position:center 58%"></span><span class="btn-label">El oráculo</span></a>
         <a class="planet-btn c-carta" href="#carta-natal"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a4" alt="" aria-hidden="true" style="object-position:center 50%"></span><span class="btn-label">Carta natal</span></a>
-        <a class="planet-btn c-amor" href="#el-amor"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a5" alt="" aria-hidden="true" style="object-position:center 32%"></span><span class="btn-label">El amor</span></a>
+        <a class="planet-btn c-amor" href="#el-amor"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a5" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">El amor</span></a>
         <a class="planet-btn c-tarot" href="#tarot"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a6" alt="" aria-hidden="true" style="object-position:center 38%"></span><span class="btn-label">Tarot</span></a>
         <a class="planet-btn c-hechizos" href="#hechizos"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a7" alt="" aria-hidden="true" style="object-position:center 30%"></span><span class="btn-label">Hechizos</span></a>
-        <a class="planet-btn c-rivalidades" href="#rivalidades"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a8" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">Rivalidades</span></a>
+        <a class="planet-btn c-rivalidades" href="#rivalidades"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a8" alt="" aria-hidden="true" style="object-position:64% 30%"></span><span class="btn-label">Rivalidades</span></a>
         <a class="planet-btn c-collabs" href="#colaboraciones"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a9" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">Collabs</span></a>
-        <a class="planet-btn c-store" href="https://art-animalesrojos.com/shop/" target="_blank" rel="noopener"><span class="btn-media"><img class="store-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a10" alt="" aria-hidden="true"></span><span class="btn-label">Store</span></a>
-        <a class="planet-btn c-dormir" href="https://www.youtube.com/watch?v=BLEMczf-dm0" target="_blank" rel="noopener" aria-label="Música para dormir en YouTube (enlace externo)"><span class="btn-media"><img class="btn-photo" data-asset="a11" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" aria-hidden="true" style="object-position:28% 30%"></span><span class="btn-label">Música para dormir</span></a>
+        <a class="planet-btn c-dormir" href="https://www.youtube.com/watch?v=BLEMczf-dm0" target="_blank" rel="noopener" aria-label="Música para dormir en YouTube (enlace externo)"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a10" alt="" aria-hidden="true" style="object-position:28% 30%"></span><span class="btn-label">Música para dormir</span></a>
+        <a class="planet-btn c-store" href="https://art-animalesrojos.com/shop/" target="_blank" rel="noopener" aria-label="Tienda (enlace externo)"><span class="btn-media"><img class="store-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a11" alt="" aria-hidden="true"></span><span class="btn-label">Tienda</span></a>
       </div>
       <!-- Redes sociales: siempre juntas y de últimas -->
       <div class="planet-menu-inner social-row">
@@ -5547,11 +5561,11 @@
 })();
 </script>
 <script data-goatcounter="https://zodiac-cowboy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets-data/img-1.js?v=20261213b"></script>
-<script src="assets-data/img-2-v2.js"></script>
-<script src="assets-data/img-3.js"></script>
-<script src="assets-data/bg-1.js?v=20261213b"></script>
-<script src="assets-data/bg-2.js?v=20261213b"></script>
+<script src="assets-data/img-20261214-1.js"></script>
+<script src="assets-data/img-20261214-2.js"></script>
+<script src="assets-data/bg-20261214-1.js"></script>
+<script src="assets-data/bg-20261214-2.js"></script>
+<script src="assets-data/bg-20261214-3.js"></script>
 <script>
 (function(){
   var A=window.PAGE_ASSETS||{};
@@ -5561,7 +5575,7 @@
     var p=v.getAttribute('data-poster-asset'); if(p&&A[p]) v.poster=A[p];
     if(A.a0) document.documentElement.style.setProperty('--bg-photo','url("'+A.a0+'")');
     var parts=window.BG_VIDEO_PARTS||[];
-    if(parts.length){var so=document.getElementById('bgSource'); if(so){so.src='data:video/mp4;base64,'+parts.join(''); v.load(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});}}
+    if(parts.length>=3){var so=document.getElementById('bgSource'); if(so){so.src='data:video/mp4;base64,'+parts.join(''); v.load(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});}}
   }
 })();
 </script>
