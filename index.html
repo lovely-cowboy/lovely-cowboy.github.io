@@ -3916,8 +3916,6 @@
         '<div class="oracle-advice-inner fade">' +
         '<figure class="oracle-media">' +
           '<video muted loop playsinline preload="metadata" ' +
-            'poster="assets/signo-' + slug + '.jpg" ' +
-            'src="assets/signo-' + slug + '.mp4" ' +
             'aria-label="Video alegórico de ' + s.name + '"></video>' +
         '</figure>' +
         '<div class="oracle-advice-body">' +
@@ -3937,21 +3935,51 @@
           if(vid.paused){ var p = vid.play(); if(p && p.catch) p.catch(function(){}); }
           else vid.pause();
         });
-        if(reduced || saveData){
-          vid.controls = true; /* sin autoplay: se toca para verlo */
-        } else if("IntersectionObserver" in window){
-          observer = new IntersectionObserver(function(entries){
-            entries.forEach(function(e){
-              if(e.isIntersecting){
-                var p = vid.play();
-                if(p && p.catch) p.catch(function(){});
-              } else {
-                vid.pause();
-              }
-            });
-          }, {threshold: 0.25});
-          observer.observe(vid);
-        }
+        /* El video del signo se pide igual que en la rueda y en el
+           horóscopo: primero videos/<slug>.js (así vive en la web
+           publicada, donde no existe la carpeta assets/) y, si ese
+           archivo no está (por ejemplo en la vista previa), el mp4
+           del signo guardado en assets/. Si la fuente elegida falla
+           al reproducirse, se intenta la otra antes de rendirse. */
+        var triedAssets = false;
+        var startVideo = function(src, poster){
+          if(!vid.isConnected) return; /* ya se eligió otro signo */
+          if(poster) vid.poster = poster;
+          vid.src = src;
+          vid.muted = true;
+          if(reduced || saveData){
+            vid.controls = true; /* sin autoplay: se toca para verlo */
+          } else if("IntersectionObserver" in window){
+            if(observer) observer.disconnect();
+            observer = new IntersectionObserver(function(entries){
+              entries.forEach(function(e){
+                if(e.isIntersecting){
+                  var p = vid.play();
+                  if(p && p.catch) p.catch(function(){});
+                } else {
+                  vid.pause();
+                }
+              });
+            }, {threshold: 0.25});
+            observer.observe(vid);
+          } else {
+            var p2 = vid.play();
+            if(p2 && p2.catch) p2.catch(function(){});
+          }
+        };
+        vid.addEventListener("error", function(){
+          if(!vid.isConnected || triedAssets) return;
+          triedAssets = true;
+          startVideo("assets/signo-" + slug + ".mp4",
+                     "assets/signo-" + slug + ".jpg");
+        });
+        loadSignVideo(slug, function(){
+          startVideo(window.SIGN_VIDEO[slug], window.SIGN_POSTER[slug]);
+        }, function(){
+          triedAssets = true;
+          startVideo("assets/signo-" + slug + ".mp4",
+                     "assets/signo-" + slug + ".jpg");
+        });
       }
       if(scroll){
         advice.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
