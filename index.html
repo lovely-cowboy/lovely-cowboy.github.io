@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Caveat:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>:root{--bg-photo:none}
+<style>
   :root{
     /* Paleta neón cósmica, como el cartel «HORÓSCOPO» de Douglas:
        fondo oscuro estrellado morado/azul, tarjetas con degradado
@@ -48,26 +48,75 @@
     font-family:"Nunito Sans",system-ui,-apple-system,sans-serif; overflow-x:hidden;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
-  /* Fondo de toda la página y de sus secciones: video en bucle de
-     la Vía Láctea en movimiento lento, fijo tras el contenido, con
-     un velo morado/azul de neón cósmico. La foto queda como
-     respaldo si el video no puede reproducirse. Las secciones
-     flotan encima como paneles índigo oscuros con borde brillante,
-     para que el texto blanco siga legible sobre las estrellas. */
+  /* Fondos a pantalla completa, fijos tras el contenido: la
+     galaxia en el inicio y el video propio de cada sección
+     interna, siempre con un velo oscuro encima para que el texto
+     blanco se lea. La foto de cada video queda como respaldo
+     mientras carga o si no puede reproducirse. */
   .bg-video{position:fixed; inset:0; z-index:-2; width:100%; height:100%;
-    object-fit:cover; pointer-events:none; background:#0B0620}
+    object-fit:cover; pointer-events:none; background:#0B0620;
+    opacity:0; transition:opacity .7s ease}
+  /* La galaxia es solo del inicio. Dentro de cada sección interna
+     se ve únicamente el video de fondo de esa sección, a pantalla
+     completa; al volver al inicio regresa la galaxia. Las
+     secciones de enlace externo (Tienda, Collabs, Música para
+     dormir y redes) no llevan video. */
+  html:not([data-view]) #bgVideo,
+  html[data-view="inicio"] #bgVideo,
+  html[data-view="horoscopo"] .bg-video[data-bg-view="horoscopo"],
+  html[data-view="oraculo"] .bg-video[data-bg-view="oraculo"],
+  html[data-view="carta-natal"] .bg-video[data-bg-view="carta-natal"],
+  html[data-view="el-amor"] .bg-video[data-bg-view="el-amor"],
+  html[data-view="tarot"] .bg-video[data-bg-view="tarot"],
+  html[data-view="hechizos"] .bg-video[data-bg-view="hechizos"],
+  html[data-view="rivalidades"] .bg-video[data-bg-view="rivalidades"]{opacity:1}
   body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
       radial-gradient(90% 60% at 12% 0%, rgba(217,70,239,.20), transparent 55%),
       radial-gradient(90% 60% at 88% 0%, rgba(37,99,235,.24), transparent 55%),
       linear-gradient(180deg, rgba(43,16,101,.34), rgba(8,4,32,.58))}
+  /* Dentro de una sección solo queda un velo muy ligero sobre el
+     video, para que se vea proyectado a pantalla completa; el
+     texto se lee por su sombra, sin recuadro de color detrás. */
+  html[data-view]:not([data-view="inicio"]) body::before{
+    background:linear-gradient(180deg, rgba(8,4,32,.20), rgba(8,4,32,.38))}
+  /* Y la sección pierde su recuadro: sin fondo de color, sin
+     borde y sin sombra. Encima del video van directamente los
+     títulos, los textos, los botones y los controles. */
+  html[data-view="horoscopo"] main > section#horoscopo,
+  html[data-view="horoscopo"] main > section#buscador-signo,
+  html[data-view="oraculo"] main > section#oraculo,
+  html[data-view="carta-natal"] main > section#carta-natal,
+  html[data-view="el-amor"] main > section#el-amor,
+  html[data-view="tarot"] main > section#tarot,
+  html[data-view="hechizos"] main > section#hechizos,
+  html[data-view="rivalidades"] main > section#rivalidades{
+    background:transparent; border:0; border-radius:0; box-shadow:none}
   @media (prefers-reduced-motion:reduce){
     .bg-video{display:none}
     body::before{background:
       radial-gradient(90% 60% at 12% 0%, rgba(217,70,239,.20), transparent 55%),
       radial-gradient(90% 60% at 88% 0%, rgba(37,99,235,.24), transparent 55%),
       linear-gradient(180deg, rgba(43,16,101,.34), rgba(8,4,32,.58)),
-      var(--bg-photo) center / cover no-repeat #0B0620}
+      var(--asset-a11) center / cover no-repeat #0B0620}
+    /* Sin movimiento, cada sección muestra la foto de su video. */
+    html[data-view][data-view="horoscopo"] body::before,
+    html[data-view][data-view="oraculo"] body::before,
+    html[data-view][data-view="carta-natal"] body::before,
+    html[data-view][data-view="el-amor"] body::before,
+    html[data-view][data-view="tarot"] body::before,
+    html[data-view][data-view="hechizos"] body::before,
+    html[data-view][data-view="rivalidades"] body::before{
+      background:
+        linear-gradient(180deg, rgba(8,4,32,.20), rgba(8,4,32,.38)),
+        var(--bg-poster) center / cover no-repeat #0B0620}
+    html[data-view="horoscopo"] body{--bg-poster:var(--asset-a12)}
+    html[data-view="oraculo"] body{--bg-poster:var(--asset-a13)}
+    html[data-view="carta-natal"] body{--bg-poster:var(--asset-a14)}
+    html[data-view="el-amor"] body{--bg-poster:var(--asset-a15)}
+    html[data-view="tarot"] body{--bg-poster:var(--asset-a16)}
+    html[data-view="hechizos"] body{--bg-poster:var(--asset-a17)}
+    html[data-view="rivalidades"] body{--bg-poster:var(--asset-a18)}
   }
   a{color:inherit}
   button{font:inherit; cursor:pointer; min-height:44px}
@@ -395,10 +444,50 @@
   .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
   .intro .cta-row{justify-content:flex-start}
   .finale .cta-row,.natal-result .cta-row,.love-result .cta-row{justify-content:center}
-  .stats{display:flex; gap:clamp(22px,5vw,52px); margin:36px 0 0; flex-wrap:wrap}
-  .stat{text-align:left}
-  .stat .n{font-family:"Marcellus",serif; font-size:clamp(1.7rem,5vw,2.3rem); color:var(--ink)}
-  .stat .l{color:var(--muted); font-size:.72rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; margin-top:2px}
+  /* «Tu audio de vida»: los iconos de colores de los doce signos,
+     donde antes iban los datos de la cuenta. Cada icono reproduce
+     el audio de vida de su signo; el que suena se marca con un
+     anillo blanco y su nombre se enciende. */
+  .life-audio{margin:38px 0 0}
+  .life-audio-title{margin:0; font-family:"Marcellus",serif; font-weight:400;
+    font-size:clamp(1.55rem,4.5vw,2rem); line-height:1.15; color:var(--ink);
+    text-shadow:0 2px 0 rgba(124,58,237,.65), 0 0 22px rgba(168,85,247,.55)}
+  .life-audio-title .y{color:var(--turq-deep);
+    text-shadow:0 2px 0 rgba(8,145,178,.7), 0 0 22px rgba(34,211,238,.6)}
+  .life-audio-note{color:#D8CFF7; font-weight:700; font-size:.95rem; margin:8px 0 0}
+  .life-audio-grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:14px 8px; margin:20px 0 0; max-width:540px}
+  .life-sign{display:flex; flex-direction:column; align-items:center; gap:6px;
+    background:none; border:0; padding:2px 0; color:var(--muted);
+    font-size:.72rem; font-weight:800; line-height:1.15; text-align:center}
+  .life-disc{width:52px; height:52px; border-radius:50%; background:var(--c);
+    color:#FFFFFF; display:flex; align-items:center; justify-content:center;
+    font-size:1.45rem; font-weight:900; line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 14px rgba(0,0,0,.45),
+      0 0 12px color-mix(in srgb, var(--c) 55%, transparent);
+    transition:transform .25s ease, box-shadow .25s ease}
+  .life-sign:hover .life-disc,.life-sign:focus-visible .life-disc{transform:translateY(-2px)}
+  .life-sign:focus-visible{outline:3px solid var(--turq-deep); outline-offset:2px; border-radius:14px}
+  .life-sign.is-playing{color:#FFFFFF}
+  .life-sign.is-playing .life-disc{
+    box-shadow:0 0 0 3px #FFFFFF, 0 0 0 6px var(--c), 0 8px 18px rgba(0,0,0,.5),
+      0 0 24px color-mix(in srgb, var(--c) 80%, transparent);
+    animation:life-pulse 1.6s ease-in-out infinite}
+  .life-sign.is-paused{color:#FFFFFF}
+  .life-sign.is-paused .life-disc{box-shadow:0 0 0 3px rgba(255,255,255,.75),
+    0 6px 14px rgba(0,0,0,.45), 0 0 16px color-mix(in srgb, var(--c) 65%, transparent)}
+  @keyframes life-pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.09)}}
+  @media (prefers-reduced-motion:reduce){
+    .life-sign.is-playing .life-disc{animation:none}
+    .life-disc{transition:none}
+    .bg-video{transition:none}
+  }
+  .life-audio-status{min-height:1.5em; margin:16px 0 0; color:var(--turq-deep);
+    font-weight:800; font-size:.95rem}
+  @media (max-width:560px){
+    .life-audio-grid{grid-template-columns:repeat(4,minmax(0,1fr)); max-width:400px}
+    .life-disc{width:54px; height:54px}
+  }
   .wheel-col{text-align:center}
   .portrait-wrap{position:relative; width:min(330px,74vw); margin:0 auto; aspect-ratio:1}
   /* Rueda y círculo central comparten el mismo centro exacto del
@@ -438,8 +527,8 @@
   @media (max-width:860px){
     .intro-grid{grid-template-columns:1fr; text-align:center}
     .intro-copy{text-align:center}
-    .intro-meta,.intro .cta-row,.stats{justify-content:center}
-    .stat{text-align:center}
+    .intro-meta,.intro .cta-row{justify-content:center}
+    .life-audio-grid{margin-left:auto; margin-right:auto}
     .wheel-col{order:-1}
     .portrait-wrap{width:min(270px,68vw)}
     .wheel-sign-label{margin-top:44px}
@@ -1392,15 +1481,154 @@
     .oracle-phrase{font-size:1.9rem}
     .oracle .fade{grid-template-columns:220px minmax(0,1fr)}
   }
+
+  /* ============================================================
+     SECCIONES INTERNAS SIN RECUADROS DE COLOR
+     Como cada sección ya tiene su video de fondo a pantalla
+     completa, se quitan los paneles y tarjetas de color que lo
+     tapaban: solo se ve el video proyectado y encima, directo,
+     los títulos, los textos, los botones y los controles, con
+     sombra de texto fuerte para que se lean sobre cualquier
+     imagen. Los botones y los campos conservan su propio estilo
+     para poder tocarlos y escribir en ellos. El inicio, con su
+     galaxia, no cambia.
+     ============================================================ */
+  /* Texto legible sobre el video: sombra oscura en todo lo que
+     va dentro de la sección, menos la lámina clara de la carta
+     natal, que es la carta impresa y se lee como tal. */
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section{
+    --muted:#EDE6FF}
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section *:not(.sky-plate):not(.sky-plate *){
+    text-shadow:0 1px 3px rgba(0,0,0,.95), 0 2px 14px rgba(0,0,0,.85),
+      0 0 26px rgba(0,0,0,.55)}
+  /* Los paneles grandes y las tarjetas de lectura pierden el
+     fondo de color, el borde, la franja superior y la sombra. */
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(
+    .oracle,.oracle-advice,.natal-panel,.love-panel,.tarot-panel,
+    .rival-panel,.finder,.spell,.oracle-cell,.result-card,.interp,
+    .person-card,.couple-card,.syn-card,.sacrifice-card,.pact,
+    .rival,.rival-person,.rival-detail .cell,.tarot-reading,
+    .tarot-verdict,.spell-phrase){
+    background:transparent; border:0; border-radius:0;
+    box-shadow:none; overflow:visible}
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(
+    .oracle,.oracle-advice,.natal-panel,.love-panel,.tarot-panel,
+    .rival-panel,.spell,.interp,.couple-card,.sacrifice-card,
+    .tarot-reading,.tarot-verdict)::before{content:none}
+  /* El video del signo y su marco ya no llevan fondo de color. */
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(.sign-video,.oracle-media){
+    background:transparent}
+  /* Pastillas y etiquetas pequeñas: solo un velo oscuro
+     translúcido, para que el video se siga viendo detrás. */
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(
+    .sky-chip,.big-chip,.materials li,.sec-band,.brush-band,
+    .daily-label,.spell-nav a,.toggle-btn){
+    background:rgba(10,4,32,.42); border-color:rgba(255,255,255,.38);
+    box-shadow:none; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section .toggle-btn[aria-pressed="true"]{
+    background:linear-gradient(180deg,#A855F7,#6D28D9); border-color:#E0B0FF}
+  /* Campos y selectores para poner datos (signo, ascendente,
+     fechas): conservan un poco de color en su recuadro pequeño,
+     para que se vea dónde tocar y escribir sobre el video. */
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(.field input,.field select,.finder select){
+    background:rgba(38,16,88,.78); border-color:rgba(201,167,255,.65);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+  /* Líneas divisorias suaves, sin caja alrededor. */
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(
+    .transit-row,.pos-row,.aspect-row,.syn-list li,.spell-steps li){
+    border-bottom-color:rgba(255,255,255,.30)}
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(.verdict,.tarot-interp + .tarot-interp){
+    border-top-color:rgba(255,255,255,.40)}
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(details.manual,.rival-result){
+    border-top-color:rgba(255,255,255,.30)}
+  /* Anillos de puntaje y barras: el centro y la pista quedan
+     translúcidos, solo para que el número se lea. */
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(.score-ring,.rival-ring)::before{
+    background:rgba(10,4,32,.55)}
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section :is(.meter-bar,.area-bar,.el-bar){
+    background:rgba(10,4,32,.55)}
+  /* La lámina de la carta natal se queda casi como estaba: es la
+     carta impresa con la rueda y las mediciones, y sin su fondo
+     claro no se podría leer ni descargar. */
+  html:is([data-view="horoscopo"],[data-view="oraculo"],[data-view="carta-natal"],[data-view="el-amor"],[data-view="tarot"],[data-view="hechizos"],[data-view="rivalidades"]) main > section .sky-plate{
+    background:rgba(255,253,242,.96)}
 </style>
 </head>
 <body>
-<!-- FONDO: video en bucle de la Vía Láctea, silenciado y en
-     movimiento lento, detrás de toda la página y sus secciones. -->
+<!-- FONDOS A PANTALLA COMPLETA: en el inicio, el video en bucle
+     de la galaxia; dentro de cada sección interna, solo el video
+     de fondo de esa sección, silenciado y en bucle, con un velo
+     oscuro encima para que el texto se lea. Al volver al inicio
+     regresa la galaxia. Tienda, Collabs, Música para dormir y las
+     redes van directo a su enlace, sin video. Cada video de
+     sección se pide solo al abrir su sección; mientras carga se
+     ve su foto. -->
   <video class="bg-video" id="bgVideo" autoplay muted loop playsinline
-    preload="auto" data-poster-asset="a0" aria-hidden="true" tabindex="-1">
+    preload="auto" data-poster-asset="a11" aria-hidden="true" tabindex="-1">
     <source id="bgSource" type="video/mp4">
   </video>
+  <video class="bg-video" data-bg-view="horoscopo" muted loop playsinline
+    preload="none" data-poster-asset="a12" aria-hidden="true" tabindex="-1">
+    <source type="video/mp4">
+  </video>
+  <video class="bg-video" data-bg-view="oraculo" muted loop playsinline
+    preload="none" data-poster-asset="a13" aria-hidden="true" tabindex="-1">
+    <source type="video/mp4">
+  </video>
+  <video class="bg-video" data-bg-view="carta-natal" muted loop playsinline
+    preload="none" data-poster-asset="a14" aria-hidden="true" tabindex="-1">
+    <source type="video/mp4">
+  </video>
+  <video class="bg-video" data-bg-view="el-amor" muted loop playsinline
+    preload="none" data-poster-asset="a15" aria-hidden="true" tabindex="-1">
+    <source type="video/mp4">
+  </video>
+  <video class="bg-video" data-bg-view="tarot" muted loop playsinline
+    preload="none" data-poster-asset="a16" aria-hidden="true" tabindex="-1">
+    <source type="video/mp4">
+  </video>
+  <video class="bg-video" data-bg-view="hechizos" muted loop playsinline
+    preload="none" data-poster-asset="a17" aria-hidden="true" tabindex="-1">
+    <source type="video/mp4">
+  </video>
+  <video class="bg-video" data-bg-view="rivalidades" muted loop playsinline
+    preload="none" data-poster-asset="a18" aria-hidden="true" tabindex="-1">
+    <source type="video/mp4">
+  </video>
+<script>
+/* Reproduce solo el video de fondo de la pantalla abierta (la
+   galaxia en el inicio, el video de la sección dentro de ella) y
+   pausa los demás. Sigue el atributo data-view que pone la
+   navegación, así funciona igual al abrir por enlace directo. */
+(function(){
+  "use strict";
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var videos = document.querySelectorAll(".bg-video");
+  function sync(){
+    var view = document.documentElement.getAttribute("data-view") || "inicio";
+    for(var i = 0; i < videos.length; i++){
+      var v = videos[i];
+      var mine = v.id === "bgVideo"
+        ? view === "inicio"
+        : v.getAttribute("data-bg-view") === view;
+      if(mine && !document.hidden){
+        if(v.paused){
+          var p = v.play();
+          if(p && p.catch) p.catch(function(){});
+        }
+      } else if(!v.paused){
+        v.pause();
+      }
+    }
+  }
+  sync();
+  if(window.MutationObserver){
+    new MutationObserver(sync).observe(document.documentElement,
+      {attributes:true, attributeFilter:["data-view"]});
+  }
+  document.addEventListener("visibilitychange", sync);
+})();
+</script>
 
 
 <!-- BOTÓN INICIO: fijo en la esquina inferior derecha, visible
@@ -1422,20 +1650,20 @@
 <!-- BIENVENIDA: foto a todo lo ancho y menú planetario al pie -->
   <header class="welcome" id="inicio">
     <figure class="welcome-photo">
-      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a1" alt="Douglas de esmoquin y sombrero vaquero negro junto a un castillo gótico, la luna llena, un cuervo y el letrero de neón Cowboy's Horoscope">
+      <imgdata-asset="a0" alt="Douglas de esmoquin y sombrero vaquero negro junto a un castillo gótico, la luna llena, un cuervo y el letrero de neón Cowboy's Horoscope">
     </figure>
     <nav class="planet-menu" aria-label="Secciones y redes sociales de la página">
       <div class="planet-menu-inner">
-        <a class="planet-btn c-horoscopo" href="#horoscopo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a2" alt="" aria-hidden="true" style="object-position:center 20%"></span><span class="btn-label"><span>Horóscopo</span> <span>de hoy</span></span></a>
-        <a class="planet-btn c-oraculo" href="#oraculo"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a3" alt="" aria-hidden="true" style="object-position:center 58%"></span><span class="btn-label">El oráculo</span></a>
-        <a class="planet-btn c-carta" href="#carta-natal"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a4" alt="" aria-hidden="true" style="object-position:center 50%"></span><span class="btn-label">Carta natal</span></a>
-        <a class="planet-btn c-amor" href="#el-amor"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a5" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">El amor</span></a>
-        <a class="planet-btn c-tarot" href="#tarot"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a6" alt="" aria-hidden="true" style="object-position:center 38%"></span><span class="btn-label">Tarot</span></a>
-        <a class="planet-btn c-hechizos" href="#hechizos"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a7" alt="" aria-hidden="true" style="object-position:center 30%"></span><span class="btn-label">Hechizos</span></a>
-        <a class="planet-btn c-rivalidades" href="#rivalidades"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a8" alt="" aria-hidden="true" style="object-position:64% 30%"></span><span class="btn-label">Rivalidades</span></a>
-        <a class="planet-btn c-collabs" href="#colaboraciones"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a9" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">Collabs</span></a>
-        <a class="planet-btn c-dormir" href="https://www.youtube.com/watch?v=BLEMczf-dm0" target="_blank" rel="noopener" aria-label="Música para dormir en YouTube (enlace externo)"><span class="btn-media"><img class="btn-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a10" alt="" aria-hidden="true" style="object-position:28% 30%"></span><span class="btn-label">Música para dormir</span></a>
-        <a class="planet-btn c-store" href="https://art-animalesrojos.com/shop/" target="_blank" rel="noopener" aria-label="Tienda (enlace externo)"><span class="btn-media"><img class="store-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a11" alt="" aria-hidden="true"></span><span class="btn-label">Tienda</span></a>
+        <a class="planet-btn c-horoscopo" href="#horoscopo"><span class="btn-media"><img class="btn-photo"data-asset="a1" alt="" aria-hidden="true" style="object-position:center 20%"></span><span class="btn-label"><span>Horóscopo</span> <span>de hoy</span></span></a>
+        <a class="planet-btn c-oraculo" href="#oraculo"><span class="btn-media"><img class="btn-photo"data-asset="a2" alt="" aria-hidden="true" style="object-position:center 58%"></span><span class="btn-label">El oráculo</span></a>
+        <a class="planet-btn c-carta" href="#carta-natal"><span class="btn-media"><img class="btn-photo"data-asset="a3" alt="" aria-hidden="true" style="object-position:center 50%"></span><span class="btn-label">Carta natal</span></a>
+        <a class="planet-btn c-amor" href="#el-amor"><span class="btn-media"><img class="btn-photo"data-asset="a4" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">El amor</span></a>
+        <a class="planet-btn c-tarot" href="#tarot"><span class="btn-media"><img class="btn-photo"data-asset="a5" alt="" aria-hidden="true" style="object-position:center 38%"></span><span class="btn-label">Tarot</span></a>
+        <a class="planet-btn c-hechizos" href="#hechizos"><span class="btn-media"><img class="btn-photo"data-asset="a6" alt="" aria-hidden="true" style="object-position:center 30%"></span><span class="btn-label">Hechizos</span></a>
+        <a class="planet-btn c-rivalidades" href="#rivalidades"><span class="btn-media"><img class="btn-photo"data-asset="a7" alt="" aria-hidden="true" style="object-position:64% 30%"></span><span class="btn-label">Rivalidades</span></a>
+        <a class="planet-btn c-collabs" href="https://almaeofficial.com/COWBOYALMAE" target="_blank" rel="noopener" aria-label="Collabs: ALMAÉ Signature Elixir (enlace externo)"><span class="btn-media"><img class="btn-photo"data-asset="a8" alt="" aria-hidden="true" style="object-position:center 42%"></span><span class="btn-label">Collabs</span></a>
+        <a class="planet-btn c-dormir" href="https://www.youtube.com/watch?v=BLEMczf-dm0" target="_blank" rel="noopener" aria-label="Música para dormir en YouTube (enlace externo)"><span class="btn-media"><img class="btn-photo"data-asset="a9" alt="" aria-hidden="true" style="object-position:28% 30%"></span><span class="btn-label">Música para dormir</span></a>
+        <a class="planet-btn c-store" href="https://art-animalesrojos.com/shop/" target="_blank" rel="noopener" aria-label="Tienda (enlace externo)"><span class="btn-media"><img class="store-icon"data-asset="a10" alt="" aria-hidden="true"></span><span class="btn-label">Tienda</span></a>
       </div>
       <!-- Redes sociales: siempre juntas y de últimas -->
       <div class="planet-menu-inner social-row">
@@ -1463,10 +1691,18 @@
           <a class="btn btn-yellow" href="https://www.tiktok.com/t/ZPNE9bCHr/" target="_blank" rel="noopener">Escuchar el himno ♐</a>
           <a class="btn" href="#carta-natal">Hacer mi carta natal</a>
         </div>
-        <div class="stats">
-          <div class="stat"><div class="n">16.6K</div><div class="l">Seguidores</div></div>
-          <div class="stat"><div class="n">200.7K</div><div class="l">Me gusta</div></div>
-          <div class="stat"><div class="n">494.7K</div><div class="l">Vistas del himno</div></div>
+        <!-- TU AUDIO DE VIDA: donde antes iban los datos de la
+             cuenta (seguidores, me gusta y vistas del himno, ya
+             eliminados) van los iconos de colores de los doce
+             signos. Cada icono reproduce el audio de vida de su
+             signo; tocarlo otra vez lo pausa y tocar otro cambia.
+             Mientras suena, la música de fondo baja al 50%. -->
+        <div class="life-audio">
+          <h2 class="life-audio-title">Tu audio <span class="y">de vida</span></h2>
+          <p class="life-audio-note">Toca tu signo y escucha tu audio de vida.</p>
+          <div class="life-audio-grid" id="lifeAudioGrid" role="group"
+            aria-label="Audio de vida de cada signo"></div>
+          <p class="life-audio-status" id="lifeAudioStatus" aria-live="polite"></p>
         </div>
       </div>
       <div class="wheel-col">
@@ -2321,7 +2557,7 @@
       <p>Las marcas que colaboran con esta página, presentadas tal como son.</p>
     </div>
     <a class="collab-card" href="https://almaeofficial.com/COWBOYALMAE" target="_blank" rel="noopener">
-      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-asset="a9" alt="Frasco dorado de ALMAÉ Signature Elixir, aceite capilar de lujo" loading="lazy">
+      <imgdata-asset="a8" alt="Frasco dorado de ALMAÉ Signature Elixir, aceite capilar de lujo" loading="lazy">
       <div class="collab-body">
         <p class="kind">Colaboración oficial</p>
         <h3>ALMAÉ Signature Elixir</h3>
@@ -2682,6 +2918,151 @@
       sp.style.setProperty("--c", s.color);
       sp.textContent = s.g + VS;
       fg.appendChild(sp);
+    });
+  })();
+
+  /* ============================================================
+     TU AUDIO DE VIDA
+     Los iconos de colores de los doce signos, donde antes iban
+     los datos de la cuenta. Cada icono reproduce el audio de
+     vida de su signo (assets/audios-de-vida/), de más de dos
+     minutos. Solo suena un audio a la vez: tocar el mismo icono
+     lo pausa (y lo reanuda donde iba), tocar otro cambia de
+     signo guardando la posición de cada uno. El icono que suena
+     se marca con anillo blanco y el estado se anuncia en texto.
+     Mientras un audio de vida suena, la música de fondo de la
+     página baja sola al 50% de su volumen y regresa a su volumen
+     original cuando el audio termina, se pausa o se detiene; si
+     la música estaba apagada, no se enciende sola (ver el botón
+     Audio, que expone ZC_setMusicDucked).
+     ============================================================ */
+  (function(){
+    var grid = $("lifeAudioGrid"), status = $("lifeAudioStatus");
+    if(!grid || !status) return;
+    var audio = new Audio();
+    audio.preload = "none";
+    var current = -1;       /* índice del signo elegido, -1 = ninguno */
+    var positions = {};     /* slug -> segundo donde quedó cada audio */
+    var switching = false;  /* pausa por cambio de signo, no del visitante */
+    var buttons = [];
+
+    function duck(on){
+      window.__zcMusicDuck = !!on;
+      if(window.ZC_setMusicDucked) window.ZC_setMusicDucked(on);
+    }
+    function signLabel(i){ return SIGNS[i].g + VS + " " + SIGNS[i].name; }
+    function paint(){
+      buttons.forEach(function(b, i){
+        var mine = i === current;
+        var playing = mine && !audio.paused && !audio.ended;
+        b.classList.toggle("is-playing", playing);
+        b.classList.toggle("is-paused",
+          mine && audio.paused && !audio.ended && audio.currentTime > 0);
+        b.setAttribute("aria-pressed", playing ? "true" : "false");
+        b.setAttribute("aria-label", playing
+          ? "Pausar el audio de vida de " + SIGNS[i].name
+          : "Escuchar el audio de vida de " + SIGNS[i].name);
+      });
+    }
+    function playCurrent(){
+      var p;
+      try{ p = audio.play(); }catch(e){ p = null; }
+      if(p && p.catch){
+        p.catch(function(){
+          duck(false);
+          status.textContent = "No se pudo reproducir el audio de vida de " +
+            SIGNS[current].name + ". Toca el icono para intentarlo otra vez.";
+          paint();
+        });
+      }
+    }
+    function tap(i){
+      if(i === current && !audio.paused && !audio.ended){
+        audio.pause(); /* tocar el mismo icono lo pausa */
+        return;
+      }
+      if(i === current && audio.src){
+        if(audio.ended) audio.currentTime = 0;
+        status.textContent = "Cargando tu audio de vida de " + signLabel(i) + "…";
+        playCurrent(); /* reanuda donde iba */
+        paint();
+        return;
+      }
+      if(current >= 0) positions[SIGN_SLUGS[current]] = audio.currentTime || 0;
+      switching = true;
+      current = i;
+      if(audio.src) audio.pause();
+      status.textContent = "Cargando tu audio de vida de " + signLabel(i) + "…";
+      window.loadLifeAudio(SIGN_SLUGS[i]).then(function(url){
+        if(current !== i) return;
+        audio.src = url;
+        try{ audio.currentTime = positions[SIGN_SLUGS[i]] || 0; }catch(e){}
+        playCurrent();
+      }).catch(function(){
+        if(current !== i) return;
+        duck(false);
+        status.textContent = "No se pudo cargar el audio de vida de " +
+          SIGNS[current].name + ". Toca el icono para intentarlo otra vez.";
+        paint();
+      });
+      paint();
+    }
+
+    SIGNS.forEach(function(s, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "life-sign";
+      b.style.setProperty("--c", s.color);
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", "Escuchar el audio de vida de " + s.name);
+      var disc = document.createElement("span");
+      disc.className = "life-disc";
+      disc.setAttribute("aria-hidden", "true");
+      disc.textContent = s.g + VS;
+      var name = document.createElement("span");
+      name.textContent = s.name;
+      b.appendChild(disc);
+      b.appendChild(name);
+      b.addEventListener("click", function(){ tap(i); });
+      grid.appendChild(b);
+      buttons.push(b);
+    });
+
+    audio.addEventListener("playing", function(){
+      if(current < 0) return;
+      duck(true); /* la música de fondo baja al 50% */
+      status.textContent = "Sonando tu audio de vida de " + signLabel(current) +
+        ". Toca el icono otra vez para pausarlo.";
+      paint();
+    });
+    audio.addEventListener("waiting", function(){
+      if(current < 0 || audio.paused) return;
+      status.textContent = "Cargando tu audio de vida de " + signLabel(current) + "…";
+    });
+    audio.addEventListener("pause", function(){
+      if(switching){ switching = false; return; }
+      duck(false); /* la música regresa a su volumen original */
+      if(current >= 0 && !audio.ended){
+        status.textContent = "En pausa tu audio de vida de " + signLabel(current) +
+          ". Toca el icono para seguir escuchándolo.";
+      }
+      paint();
+    });
+    audio.addEventListener("ended", function(){
+      duck(false);
+      if(current >= 0){
+        positions[SIGN_SLUGS[current]] = 0;
+        status.textContent = "Terminó tu audio de vida de " + signLabel(current) +
+          ". Toca el icono para escucharlo otra vez.";
+      }
+      paint();
+    });
+    audio.addEventListener("error", function(){
+      if(current < 0 || !audio.src) return;
+      duck(false);
+      status.textContent = "No se pudo cargar el audio de vida de " +
+        SIGNS[current].name + ". Toca el icono para intentarlo otra vez.";
+      paint();
     });
   })();
 
@@ -5159,21 +5540,11 @@
   })();
 })();
 </script>
-<script>
-/* Video de fondo de la Vía Láctea: descansa cuando la pestaña no
-   se ve y respeta a quien prefiere menos movimiento. */
-(function(){
-  "use strict";
-  var bgVideo = document.getElementById("bgVideo");
-  if(!bgVideo) return;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if(reduced.matches) bgVideo.pause();
-  document.addEventListener("visibilitychange", function(){
-    if(document.hidden){ bgVideo.pause(); }
-    else if(!reduced.matches){ var p = bgVideo.play(); if(p && p.catch) p.catch(function(){}); }
-  });
-})();
-</script>
+<!-- Los videos de fondo (la galaxia del inicio y el de cada
+     sección) se reproducen y pausan desde el controlador que va
+     junto a ellos al principio del body: solo suena en pantalla
+     el de la vista abierta, descansan con la pestaña oculta y
+     respetan a quien prefiere menos movimiento. -->
 <script>
 /* ============================================================
    NAVEGACIÓN POR PANTALLAS SEPARADAS
@@ -5381,6 +5752,21 @@
   var loading = null;
   var resumeOnVisible = false;
 
+  /* Volumen de la canción y bajón automático: mientras suena un
+     audio de vida («Tu audio de vida»), la música baja al 50% de
+     su volumen y al terminar o pausarse ese audio regresa a su
+     volumen original. Bajar el volumen nunca enciende la música
+     si estaba apagada: solo ajusta el volumen de la canción. */
+  var BASE_VOLUME = 0.8;
+  var ducked = !!window.__zcMusicDuck;
+  function applyVolume(){
+    if(audio) audio.volume = ducked ? BASE_VOLUME / 2 : BASE_VOLUME;
+  }
+  window.ZC_setMusicDucked = function(on){
+    ducked = !!on;
+    applyVolume();
+  };
+
   function paint(){
     var on = mode === "on";
     btn.classList.toggle("is-on", on);
@@ -5443,7 +5829,7 @@
       var el = new Audio();
       el.loop = true;
       el.preload = "auto";
-      el.volume = 0.8;
+      el.volume = ducked ? BASE_VOLUME / 2 : BASE_VOLUME;
       el.src = songSrc(parts);
       audio = el;
       el.load(); /* empieza a preparar la canción sin sonar */
@@ -5561,8 +5947,8 @@
 })();
 </script>
 <script data-goatcounter="https://zodiac-cowboy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets-data/img-20261214-1.js"></script>
-<script src="assets-data/img-20261214-2.js"></script>
+<script src="assets-data/img-20261214b-1.js"></script>
+<script src="assets-data/img-20261214b-2.js"></script>
 <script src="assets-data/bg-20261214-1.js"></script>
 <script src="assets-data/bg-20261214-2.js"></script>
 <script src="assets-data/bg-20261214-3.js"></script>
@@ -5570,13 +5956,46 @@
 (function(){
   var A=window.PAGE_ASSETS||{};
   document.querySelectorAll('img[data-asset]').forEach(function(im){var u=A[im.getAttribute('data-asset')]; if(u) im.src=u;});
-  var v=document.getElementById('bgVideo');
-  if(v){
-    var p=v.getAttribute('data-poster-asset'); if(p&&A[p]) v.poster=A[p];
-    if(A.a0) document.documentElement.style.setProperty('--bg-photo','url("'+A.a0+'")');
+  document.querySelectorAll('video[data-poster-asset]').forEach(function(v){var u=A[v.getAttribute('data-poster-asset')]; if(u) v.poster=u;});
+  Object.keys(A).forEach(function(k){document.documentElement.style.setProperty('--asset-'+k,'url("'+A[k]+'")');});
+  var bg=document.getElementById('bgVideo');
+  if(bg){
     var parts=window.BG_VIDEO_PARTS||[];
-    if(parts.length>=3){var so=document.getElementById('bgSource'); if(so){so.src='data:video/mp4;base64,'+parts.join(''); v.load(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});}}
+    if(parts.length>=3){var so=document.getElementById('bgSource'); if(so){so.src='data:video/mp4;base64,'+parts.join(''); bg.load(); var pr=bg.play(); if(pr&&pr.catch)pr.catch(function(){});}}
   }
+  function loadScript(src){return new Promise(function(resolve,reject){var s=document.createElement('script'); s.src=src; s.async=true; s.onload=function(){resolve();}; s.onerror=function(){reject(new Error(src));}; document.head.appendChild(s);});}
+  var SEC_COUNTS={"horoscopo": 3, "oraculo": 1, "carta-natal": 1, "el-amor": 1, "tarot": 1, "hechizos": 2, "rivalidades": 1};
+  var secCache={};
+  function ensureSection(view){
+    if(!SEC_COUNTS[view] || secCache[view]) return;
+    secCache[view]=true;
+    var jobs=[];
+    for(var i=1;i<=SEC_COUNTS[view];i++) jobs.push(loadScript('assets-data/sec-'+view+'-20261214b-'+i+'.js'));
+    Promise.all(jobs).then(function(){
+      var v=document.querySelector('.bg-video[data-bg-view="'+view+'"]');
+      var p=(window.SEC_VIDEO_PARTS||{})[view]||[];
+      if(!v || p.length<SEC_COUNTS[view]) return;
+      var so=v.querySelector('source');
+      if(so) so.src='data:video/mp4;base64,'+p.join('');
+      v.load();
+      if(document.documentElement.getAttribute('data-view')===view && !document.hidden){
+        var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});
+      }
+    }).catch(function(){secCache[view]=false;});
+  }
+  function syncSection(){ensureSection(document.documentElement.getAttribute('data-view')||'inicio');}
+  syncSection();
+  if(window.MutationObserver){new MutationObserver(syncSection).observe(document.documentElement,{attributes:true,attributeFilter:['data-view']});}
+  var audioCache={};
+  window.loadLifeAudio=function(slug){
+    if(audioCache[slug]) return audioCache[slug];
+    audioCache[slug]=loadScript('assets-data/vida-'+slug+'-20261214b.js').then(function(){
+      var p=(window.LIFE_AUDIO_PARTS||{})[slug]||[];
+      if(!p.length) throw new Error(slug);
+      return 'data:audio/mpeg;base64,'+p.join('');
+    });
+    return audioCache[slug];
+  };
 })();
 </script>
 </body>
