@@ -524,6 +524,118 @@
     text-shadow:0 1px 3px rgba(0,0,0,.8);
     font-weight:800; font-size:.92rem; padding:9px 22px; box-shadow:var(--shadow-sm)}
   .wheel-sign-label b{color:var(--lilac-deep)}
+  .wheel-hint{margin:12px auto 0; max-width:320px; color:var(--muted);
+    font-size:.88rem; font-weight:700; line-height:1.45;
+    text-shadow:0 1px 4px rgba(0,0,0,.85)}
+
+  /* Cada signo de la rueda es un botón: su sector entero se puede
+     tocar y abre la constelación de ese signo a pantalla completa.
+     El giro se pausa al pasar el cursor o con el foco dentro de la
+     rueda, para poder apuntar bien; al salir, sigue girando. */
+  .portrait-wrap:hover .wheel-spin,
+  .portrait-wrap:focus-within .wheel-spin,
+  body.constel-open .wheel-spin{animation-play-state:paused}
+  .wheel-sign-btn{cursor:pointer; outline:none}
+  .ws-wedge{fill:var(--c); fill-opacity:0; pointer-events:all;
+    transition:fill-opacity .25s ease}
+  .wheel-sign-btn:hover .ws-wedge,
+  .wheel-sign-btn:focus .ws-wedge{fill-opacity:.22}
+  .ws-disc{fill:#160A38; fill-opacity:.55; stroke:var(--c); stroke-width:1.3;
+    transition:fill-opacity .25s ease, stroke .25s ease, stroke-width .25s ease}
+  .wheel-sign-btn:hover .ws-disc,
+  .wheel-sign-btn:focus .ws-disc{fill-opacity:.92; stroke:#FFFFFF; stroke-width:2}
+  .ws-face{transform-box:fill-box; transform-origin:center;
+    transition:transform .25s ease}
+  .wheel-sign-btn:hover .ws-face,
+  .wheel-sign-btn:focus .ws-face{transform:scale(1.18)}
+  .ws-divider{pointer-events:none}
+  /* Destello neón que recorre la rueda: cada signo brilla en su
+     color una vez por vuelta de la onda (cada 2,64 s), con un halo
+     que se expande y se apaga. Llama la atención sin marear. */
+  .ws-halo{fill:none; stroke:var(--c); stroke-width:2; opacity:0;
+    transform-box:fill-box; transform-origin:center; pointer-events:none;
+    animation:wheel-neon 2.64s ease-out infinite;
+    animation-delay:calc(var(--i) * -.22s)}
+  @keyframes wheel-neon{
+    0%{opacity:0; transform:scale(.9)}
+    12%{opacity:.9}
+    34%{opacity:0; transform:scale(1.55)}
+    100%{opacity:0; transform:scale(1.55)}}
+  .ws-glyph{fill:var(--c); pointer-events:none;
+    animation:wheel-glyph-neon 2.64s ease-in-out infinite;
+    animation-delay:calc(var(--i) * -.22s)}
+  @keyframes wheel-glyph-neon{
+    0%,42%,100%{filter:drop-shadow(0 0 0 transparent)}
+    14%{filter:drop-shadow(0 0 7px var(--c))}}
+
+  /* ---------- Constelación a pantalla completa ----------
+     Al tocar un signo de la rueda se despliega su constelación
+     sobre un cielo fotográfico en video (la Vía Láctea), el mismo
+     para los doce signos: el patrón real de estrellas se dibuja
+     con líneas suaves, parpadea y respira con un zoom lento,
+     como mirar el cielo en tiempo real. */
+  .constel-overlay{position:fixed; inset:0; z-index:2000; overflow:hidden;
+    background:#02040A; color:#FFFFFF; --c:var(--lilac);
+    animation:constel-in .45s ease both}
+  .constel-overlay[hidden]{display:none !important}
+  @keyframes constel-in{from{opacity:0} to{opacity:1}}
+  .constel-video{position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; pointer-events:none; background:#02040A;
+    animation:constel-zoom 38s ease-in-out infinite alternate}
+  @keyframes constel-zoom{
+    from{transform:scale(1.08) translateY(0)}
+    to{transform:scale(1.19) translateY(-1.6%)}}
+  .constel-canvas{position:absolute; inset:0; width:100%; height:100%;
+    display:block; pointer-events:none}
+  .constel-shade{position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(2,4,14,.72) 0%, rgba(2,4,14,0) 26%,
+      rgba(2,4,14,0) 68%, rgba(2,4,14,.78) 100%)}
+  .constel-head{position:absolute; top:0; left:0; right:0; text-align:center;
+    padding:calc(20px + env(safe-area-inset-top,0px)) 96px 0;
+    pointer-events:none}
+  .constel-kicker{margin:0 0 2px; font-size:.8rem; font-weight:900;
+    letter-spacing:.34em; text-transform:uppercase; color:var(--c);
+    text-shadow:0 1px 6px rgba(0,0,0,.9)}
+  .constel-title{margin:0; font-family:Marcellus,serif; font-weight:400;
+    font-size:clamp(2.1rem,7.5vw,3.6rem); line-height:1.05;
+    text-shadow:0 2px 18px rgba(0,0,0,.9), 0 0 34px color-mix(in srgb, var(--c) 55%, transparent)}
+  .constel-title .cg{color:var(--c)}
+  .constel-meta{display:inline-block; margin-top:10px; padding:6px 18px;
+    border:1.5px solid color-mix(in srgb, var(--c) 75%, #FFFFFF);
+    border-radius:999px; background:rgba(10,6,32,.55);
+    font-weight:800; font-size:.92rem; text-shadow:0 1px 3px rgba(0,0,0,.9)}
+  .constel-foot{position:absolute; left:0; right:0; text-align:center;
+    bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding:0 20px; pointer-events:none}
+  .constel-desc{margin:0 auto; max-width:620px; font-size:1.02rem;
+    font-weight:700; line-height:1.55; color:#F2EEFF;
+    text-shadow:0 1px 8px rgba(0,0,0,.95)}
+  .constel-desc b{color:var(--c)}
+  .constel-btn{position:absolute; z-index:3; cursor:pointer; color:#FFFFFF;
+    font-family:inherit; font-weight:900; font-size:.95rem;
+    background:linear-gradient(180deg, rgba(59,29,122,.88), rgba(20,9,48,.88));
+    border:1.5px solid var(--lilac); border-radius:999px; padding:11px 20px;
+    text-shadow:0 1px 3px rgba(0,0,0,.85);
+    box-shadow:0 10px 26px rgba(0,0,0,.55), 0 0 18px rgba(168,85,247,.35);
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease}
+  .constel-btn:hover{transform:translateY(-2px); border-color:#FFFFFF;
+    box-shadow:0 14px 30px rgba(0,0,0,.6), 0 0 26px color-mix(in srgb, var(--c) 65%, transparent)}
+  .constel-btn:focus-visible{outline:3px solid var(--turq-deep); outline-offset:2px}
+  .constel-close{top:calc(16px + env(safe-area-inset-top,0px)); right:16px}
+  .constel-prev{left:16px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .constel-next{right:16px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  @media (max-width:560px){
+    .constel-head{padding-left:20px; padding-right:20px; padding-top:calc(64px + env(safe-area-inset-top,0px))}
+    .constel-desc{font-size:.95rem}
+    .constel-btn{padding:10px 15px; font-size:.88rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ws-halo,.ws-glyph,.constel-video,.constel-overlay{animation:none}
+    .ws-face,.ws-wedge,.ws-disc,.constel-btn{transition:none}
+  }
+  @media print{ .constel-overlay{display:none !important} }
   @media (max-width:860px){
     .intro-grid{grid-template-columns:1fr; text-align:center}
     .intro-copy{text-align:center}
@@ -1707,12 +1819,14 @@
       </div>
       <div class="wheel-col">
         <div class="portrait-wrap">
-          <svg class="wheel" id="wheel" viewBox="0 0 400 400" aria-hidden="true"><g class="wheel-spin" id="wheelSpin"></g></svg>
+          <svg class="wheel" id="wheel" viewBox="0 0 400 400" role="group"
+            aria-label="Rueda zodiacal: toca un signo para ver su constelación en el cielo"><g class="wheel-spin" id="wheelSpin"></g></svg>
           <div class="wheel-center wheel-sign-disc" id="wheelSignDisc" aria-hidden="true"><span id="wheelSignGlyph">♐&#xFE0E;</span></div>
           <video class="wheel-center wheel-sign-video" id="wheelSignVideo" muted loop playsinline
             preload="metadata" aria-label="Video alegórico del signo vigente dentro de la rueda zodiacal"></video>
         </div>
         <p class="wheel-sign-label" id="wheelSignLabel">Signo vigente</p>
+        <p class="wheel-hint">Toca un signo de la rueda y mira su constelación en el cielo.</p>
       </div>
     </div>
   </section>
@@ -2573,6 +2687,33 @@
   </footer>
 </main>
 
+<!-- CONSTELACIÓN A PANTALLA COMPLETA: se abre al tocar un signo de
+     la rueda zodiacal. Detrás, el video fotográfico de la Vía
+     Láctea (el mismo cielo para los doce signos); encima, el
+     patrón real de estrellas de la constelación dibujado en el
+     lienzo, con parpadeo y zoom lento. -->
+<div class="constel-overlay" id="constelOverlay" hidden role="dialog" aria-modal="true"
+  aria-labelledby="constelTitle">
+  <video class="constel-video" id="constelVideo" muted loop playsinline preload="none"
+    data-poster-asset="a19" aria-hidden="true" tabindex="-1">
+    <source id="constelSource" type="video/mp4">
+  </video>
+  <canvas class="constel-canvas" id="constelCanvas" aria-hidden="true"></canvas>
+  <div class="constel-shade" aria-hidden="true"></div>
+  <div class="constel-head">
+    <p class="constel-kicker">Constelación</p>
+    <h2 class="constel-title" id="constelTitle">Sagitario</h2>
+    <span class="constel-meta" id="constelMeta"></span>
+  </div>
+  <div class="constel-foot">
+    <p class="constel-desc" id="constelDesc"></p>
+  </div>
+  <button class="constel-btn constel-close" id="constelClose" type="button"
+    aria-label="Cerrar la constelación y volver a la rueda">✕&#xFE0E; Volver</button>
+  <button class="constel-btn constel-prev" id="constelPrev" type="button"></button>
+  <button class="constel-btn constel-next" id="constelNext" type="button"></button>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
 (function(){
@@ -2889,7 +3030,277 @@
     }
   })();
 
-  /* ================= Rueda del retrato ================= */
+  /* ============================================================
+     CONSTELACIÓN DE CADA SIGNO
+     Al tocar un signo de la rueda se despliega a pantalla
+     completa su constelación sobre el video fotográfico de la
+     Vía Láctea: el mismo cielo para los doce signos. Encima se
+     dibuja el patrón real de estrellas de cada constelación
+     (posiciones relativas de sus estrellas principales), unido
+     por líneas suaves que se trazan al abrir, con parpadeo,
+     zoom lento y alguna estrella fugaz, como mirar el cielo en
+     tiempo real. Se puede pasar al signo anterior o siguiente,
+     cerrar con el botón Volver, tocando el cielo o con Escape.
+     ============================================================ */
+  var CONSTEL = [
+    {bright:2, brightName:"Hamal",
+     desc:"Una hilera corta y torcida de estrellas: el carnero apenas asoma, pero Hamal brilla con fuerza.",
+     stars:[[16,60,1.6],[36,52,2],[60,44,3.2],[84,64,1.8]],
+     lines:[[0,1],[1,2],[2,3]]},
+    {bright:4, brightName:"Aldebarán",
+     desc:"La V de las Híades forma la cara del toro y Aldebarán, su ojo anaranjado, vigila el cielo entre los cuernos.",
+     stars:[[34,42,1.7],[27,55,1.7],[34,68,1.8],[43,60,1.9],[54,52,3.4,"warm"],[84,16,2.6],[88,74,2.2]],
+     lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[4,6]]},
+    {bright:1, brightName:"Pólux",
+     desc:"Dos hileras casi paralelas: Cástor y Pólux, los gemelos, caminan juntos sobre la Vía Láctea.",
+     stars:[[34,16,3],[58,20,3.4,"warm"],[38,36,1.7],[56,40,1.6],[28,50,2],[52,56,2],[36,68,1.9],[60,74,1.8],[26,86,2.6],[70,88,1.7]],
+     lines:[[0,2],[2,4],[4,6],[6,8],[1,3],[3,5],[5,7],[7,9],[2,3]]},
+    {bright:5, brightName:"Tarf",
+     desc:"La más tenue del zodíaco: una Y discreta entre Géminis y Leo, con el cúmulo del Pesebre escondido en su centro.",
+     stars:[[70,20,1.9],[48,40,1.8],[30,28,1.6],[52,56,2],[68,80,2],[28,88,2.4]],
+     lines:[[2,1],[1,0],[1,3],[3,4],[3,5]]},
+    {bright:0, brightName:"Régulo",
+     desc:"La hoz dibuja la melena del león y el triángulo su lomo, con Régulo marcando el corazón.",
+     stars:[[24,80,3.4],[27,66,1.7],[36,50,2.6],[33,37,1.8],[38,25,1.9],[50,15,2.4],[68,50,2.3],[80,70,2.2],[92,54,2.8]],
+     lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[2,6],[6,7],[7,8],[8,6]]},
+    {bright:5, brightName:"Espiga",
+     desc:"Una cadena larga y suave que termina en Espiga, una de las estrellas más brillantes de todo el cielo.",
+     stars:[[14,20,2],[26,30,1.8],[36,42,2.4],[45,54,2],[53,68,2.1],[60,86,3.6],[64,28,2.4],[76,64,1.9],[86,80,1.8]],
+     lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[2,6],[4,7],[7,8]]},
+    {bright:1, brightName:"Zubeneschamali",
+     desc:"Un triángulo sereno: los platillos de la balanza cuelgan en calma entre Virgo y Escorpio.",
+     stars:[[26,74,2.6],[40,28,3],[66,46,2],[78,70,2.3]],
+     lines:[[0,1],[1,2],[2,3],[3,0]]},
+    {bright:4, brightName:"Antares",
+     desc:"El gancho más famoso del cielo: Antares, el corazón rojo del escorpión, y la cola que se levanta con su aguijón.",
+     stars:[[14,44,1.8],[22,32,2.4],[16,20,2.4],[34,40,2],[47,49,3.6,"warm"],[57,59,1.9],[65,71,2.2],[73,81,1.8],[79,89,1.9],[87,85,1.9],[91,72,2.4],[89,59,1.8],[85,49,2],[81,39,1.9],[77,30,2.6]],
+     lines:[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[12,14]]},
+    {bright:1, brightName:"Kaus Australis",
+     desc:"Su asterismo es la Tetera: la tetera cósmica que vierte su vapor sobre el centro de la Vía Láctea.",
+     stars:[[10,58,2.2],[24,72,3],[36,55,2.4],[46,38,2.4],[58,53,2.2],[70,65,2.8],[56,79,2],[40,77,2.4]],
+     lines:[[0,2],[2,1],[1,7],[7,6],[6,5],[5,4],[4,3],[3,2],[4,2]]},
+    {bright:8, brightName:"Deneb Algedi",
+     desc:"Un bumerán ancho y tenue: la cabra marina navega discreta sobre el horizonte del sur.",
+     stars:[[12,32,2.4],[21,44,2.8],[17,56,1.6],[42,74,2],[60,82,1.8],[70,64,1.8],[78,56,1.7],[84,62,2.2],[90,44,3]],
+     lines:[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,0]]},
+    {bright:0, brightName:"Sadalsuud",
+     desc:"Un zigzag de estrellas tenues: el aguador vierte su cántaro hacia el Pez Austral.",
+     stars:[[14,38,3],[34,28,2.8],[48,40,2.2],[55,51,2],[64,42,2],[74,66,2],[62,86,1.8],[86,84,2.4],[82,58,1.7]],
+     lines:[[0,1],[1,2],[2,3],[3,4],[3,5],[5,7],[5,6],[5,8]]},
+    {bright:5, brightName:"Alpherg",
+     desc:"Dos peces unidos por cordones que se atan en Alrescha; uno de ellos lleva un anillo de estrellas en la cabeza.",
+     stars:[[16,32,2],[10,21,1.7],[15,11,1.7],[26,9,1.8],[31,19,1.8],[38,40,2.8],[45,60,1.8],[55,80,2.2],[68,64,1.7],[80,51,1.8],[90,38,1.9]],
+     lines:[[0,1],[1,2],[2,3],[3,4],[4,0],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]]}
+  ];
+  (function(){
+    var overlay = $("constelOverlay"), video = $("constelVideo"),
+        canvas = $("constelCanvas"), title = $("constelTitle"),
+        meta = $("constelMeta"), desc = $("constelDesc"),
+        closeBtn = $("constelClose"), prevBtn = $("constelPrev"),
+        nextBtn = $("constelNext");
+    if(!overlay || !canvas) return;
+    var ctx = canvas.getContext("2d");
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var current = -1, raf = 0, startAt = 0, bgStars = [], lastFocus = null,
+        prevOverflow = "";
+
+    function seeded(seed){
+      var a = seed * 2654435761 >>> 0;
+      return function(){
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        var t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function makeBgStars(idx){
+      var rnd = seeded(idx + 11);
+      bgStars = [];
+      for(var i = 0; i < 280; i++){
+        bgStars.push({x:rnd(), y:rnd(), r:.4 + rnd() * 1.1,
+                      ph:rnd() * 6.283, sp:.5 + rnd() * 1.6});
+      }
+    }
+    function resize(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(overlay.clientWidth * dpr);
+      canvas.height = Math.round(overlay.clientHeight * dpr);
+      canvas._dpr = dpr;
+    }
+    function draw(now){
+      var w = overlay.clientWidth, h = overlay.clientHeight;
+      if(!w || !h) return;
+      var dpr = canvas._dpr || 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      var t = reduced ? 4 : (now - startAt) / 1000;
+      var i, s;
+      /* Estrellas de fondo con parpadeo suave. */
+      for(i = 0; i < bgStars.length; i++){
+        s = bgStars[i];
+        var tw = reduced ? .8 : .45 + .55 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
+        ctx.globalAlpha = tw * .85;
+        ctx.fillStyle = "#EAF2FF";
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, 6.283);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      /* Estrella fugaz de vez en cuando. */
+      if(!reduced){
+        var phase = (t + current * 3.7) % 11;
+        if(phase < .9){
+          var p = phase / .9, mx = w * (.18 + .5 * ((current * .37) % 1)) + p * w * .22,
+              my = h * .16 + p * h * .17;
+          var grad = ctx.createLinearGradient(mx, my, mx - 90, my - 62);
+          grad.addColorStop(0, "rgba(255,255,255," + (0.85 * Math.sin(p * Math.PI)) + ")");
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx - 90, my - 62); ctx.stroke();
+        }
+      }
+      /* La constelación: zoom lento que respira y deriva mínima. */
+      var data = CONSTEL[current];
+      var size = Math.min(w * .9, h * .56);
+      var zoom = reduced ? 1 : 1 + .045 * (0.5 - 0.5 * Math.cos(t * 6.283 / 36));
+      var cx = w / 2 + (reduced ? 0 : Math.sin(t * .05) * 6),
+          cy = h * .47 + (reduced ? 0 : Math.cos(t * .04) * 5);
+      function pt(st){
+        return [cx + (st[0] - 50) / 100 * size * zoom,
+                cy + (st[1] - 50) / 100 * size * zoom];
+      }
+      /* Líneas que se trazan una a una al abrir. */
+      ctx.lineCap = "round";
+      data.lines.forEach(function(ln, li){
+        var lp = reduced ? 1 : Math.min(1, Math.max(0, (t - .25 - li * .09) / .55));
+        if(lp <= 0) return;
+        var ease = 1 - Math.pow(1 - lp, 3);
+        var a = pt(data.stars[ln[0]]), b = pt(data.stars[ln[1]]);
+        var ex = a[0] + (b[0] - a[0]) * ease, ey = a[1] + (b[1] - a[1]) * ease;
+        ctx.strokeStyle = "rgba(150,195,255,.14)"; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.strokeStyle = "rgba(205,228,255,.62)"; ctx.lineWidth = 1.4;
+        ctx.shadowColor = "rgba(140,185,255,.85)"; ctx.shadowBlur = 6;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.shadowBlur = 0;
+      });
+      /* Estrellas con halo luminoso y parpadeo. */
+      data.stars.forEach(function(st, si){
+        var appear = reduced ? 1 : Math.min(1, Math.max(0, (t - si * .06) / .5));
+        if(appear <= 0) return;
+        var pos = pt(st), mag = st[2];
+        var pulse = reduced ? 1 : 1 + .13 * Math.sin(t * 1.7 + si * 1.93);
+        var warm = st[3] === "warm";
+        var haloR = mag * 8.5 * pulse * appear;
+        var halo = ctx.createRadialGradient(pos[0], pos[1], 0, pos[0], pos[1], haloR);
+        halo.addColorStop(0, warm ? "rgba(255,214,170,.95)" : "rgba(235,244,255,.95)");
+        halo.addColorStop(.25, warm ? "rgba(255,180,110,.38)" : "rgba(170,205,255,.38)");
+        halo.addColorStop(1, "rgba(150,190,255,0)");
+        ctx.globalAlpha = appear;
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(pos[0], pos[1], haloR, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath(); ctx.arc(pos[0], pos[1], mag * 1.55 * appear, 0, 6.283); ctx.fill();
+        if(si === data.bright){
+          var spark = mag * 7 * pulse * appear;
+          ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(pos[0] - spark, pos[1]); ctx.lineTo(pos[0] + spark, pos[1]);
+          ctx.moveTo(pos[0], pos[1] - spark); ctx.lineTo(pos[0], pos[1] + spark);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      });
+      /* Nombre de la estrella más brillante. */
+      var labelAlpha = reduced ? 1 : Math.min(1, Math.max(0, (t - 1.3) / .9));
+      if(labelAlpha > 0){
+        var bst = data.stars[data.bright], bp = pt(bst);
+        ctx.globalAlpha = labelAlpha * .92;
+        ctx.font = "800 13px 'Nunito Sans', sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 5;
+        ctx.textAlign = bst[0] < 62 ? "left" : "right";
+        ctx.fillText(data.brightName, bp[0] + (bst[0] < 62 ? 16 : -16), bp[1] - 12);
+        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+      }
+      if(!reduced && current >= 0 && !overlay.hidden){
+        raf = window.requestAnimationFrame(draw);
+      }
+    }
+    function show(idx){
+      current = (idx + 12) % 12;
+      var s = SIGNS[current];
+      overlay.style.setProperty("--c", s.color);
+      title.innerHTML = '<span class="cg">' + s.g + VS + "</span> " + esc(s.name);
+      meta.textContent = s.dates + " · " + s.el;
+      desc.textContent = CONSTEL[current].desc;
+      var prev = SIGNS[(current + 11) % 12], next = SIGNS[(current + 1) % 12];
+      prevBtn.textContent = "‹ " + prev.g + VS + " " + prev.name;
+      prevBtn.setAttribute("aria-label", "Constelación anterior: " + prev.name);
+      nextBtn.textContent = next.name + " " + next.g + VS + " ›";
+      nextBtn.setAttribute("aria-label", "Constelación siguiente: " + next.name);
+      makeBgStars(current);
+      resize();
+      startAt = performance.now();
+      window.cancelAnimationFrame(raf);
+      if(reduced) draw(performance.now());
+      else raf = window.requestAnimationFrame(draw);
+    }
+    function open(idx){
+      lastFocus = document.activeElement;
+      overlay.hidden = false;
+      document.body.classList.add("constel-open");
+      prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      show(idx);
+      if(video && !reduced && !saveData){
+        var p = video.play();
+        if(p && p.catch) p.catch(function(){});
+      }
+      closeBtn.focus();
+    }
+    function close(){
+      overlay.hidden = true;
+      current = -1;
+      window.cancelAnimationFrame(raf);
+      if(video) video.pause();
+      document.body.classList.remove("constel-open");
+      document.body.style.overflow = prevOverflow;
+      if(lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    closeBtn.addEventListener("click", close);
+    prevBtn.addEventListener("click", function(){ show(current - 1); });
+    nextBtn.addEventListener("click", function(){ show(current + 1); });
+    overlay.addEventListener("click", function(e){
+      if(e.target === overlay) close();
+    });
+    document.addEventListener("keydown", function(e){
+      if(overlay.hidden) return;
+      if(e.key === "Escape") close();
+      else if(e.key === "ArrowLeft") show(current - 1);
+      else if(e.key === "ArrowRight") show(current + 1);
+      else if(e.key === "Tab"){
+        var btns = [closeBtn, prevBtn, nextBtn];
+        var at = btns.indexOf(document.activeElement);
+        e.preventDefault();
+        var go = e.shiftKey ? (at <= 0 ? 2 : at - 1) : (at === 2 || at < 0 ? 0 : at + 1);
+        btns[go].focus();
+      }
+    });
+    window.addEventListener("resize", function(){
+      if(overlay.hidden) return;
+      resize();
+      if(reduced) draw(performance.now());
+    });
+    window.ZC_openConstellation = open;
+  })();
+
+  /* ================= Rueda del retrato =================
+     La rueda gira despacio con el video del signo vigente en el
+     centro. Cada signo de la rueda es un botón (su sector entero
+     se puede tocar): al pulsarlo se despliega su constelación.
+     Los signos destellan en neón, uno tras otro, para invitar a
+     tocarlos. */
   (function(){
     var wheel = $("wheelSpin"), NS = "http://www.w3.org/2000/svg";
     [196,158].forEach(function(r){
@@ -2897,20 +3308,70 @@
       c.setAttribute("cx",200); c.setAttribute("cy",200); c.setAttribute("r",r);
       wheel.appendChild(c);
     });
+    function polar(r, a){ return [200 + Math.cos(a) * r, 200 + Math.sin(a) * r]; }
     SIGNS.forEach(function(s,i){
       var a = (i/12)*Math.PI*2 - Math.PI/2;
+      var g = document.createElementNS(NS,"g");
+      g.setAttribute("class","wheel-sign-btn");
+      g.setAttribute("tabindex","0");
+      g.setAttribute("role","button");
+      g.setAttribute("aria-label","Ver la constelación de " + s.name);
+      g.style.setProperty("--c", s.color);
+      g.style.setProperty("--i", i);
+      var tip = document.createElementNS(NS,"title");
+      tip.textContent = "Constelación de " + s.name;
+      g.appendChild(tip);
+      /* Sector tocable del anillo. */
+      var a1 = a - Math.PI/12, a2 = a + Math.PI/12;
+      var o1 = polar(196,a1), o2 = polar(196,a2),
+          i2 = polar(158,a2), i1 = polar(158,a1);
+      var wedge = document.createElementNS(NS,"path");
+      wedge.setAttribute("class","ws-wedge");
+      wedge.setAttribute("d",
+        "M" + o1[0].toFixed(1) + "," + o1[1].toFixed(1) +
+        " A196,196 0 0 1 " + o2[0].toFixed(1) + "," + o2[1].toFixed(1) +
+        " L" + i2[0].toFixed(1) + "," + i2[1].toFixed(1) +
+        " A158,158 0 0 0 " + i1[0].toFixed(1) + "," + i1[1].toFixed(1) + " Z");
+      g.appendChild(wedge);
+      var line = document.createElementNS(NS,"line");
+      line.setAttribute("class","ws-divider");
+      line.setAttribute("x1",i2[0]); line.setAttribute("y1",i2[1]);
+      line.setAttribute("x2",o2[0]); line.setAttribute("y2",o2[1]);
+      line.setAttribute("stroke","#D9DDE3");
+      g.appendChild(line);
+      /* Disco y glifo del signo, con su halo de destello neón. */
+      var face = document.createElementNS(NS,"g");
+      face.setAttribute("class","ws-face");
+      var pos = polar(177,a);
+      var halo = document.createElementNS(NS,"circle");
+      halo.setAttribute("class","ws-halo");
+      halo.setAttribute("cx",pos[0]); halo.setAttribute("cy",pos[1]);
+      halo.setAttribute("r",16.5);
+      face.appendChild(halo);
+      var disc = document.createElementNS(NS,"circle");
+      disc.setAttribute("class","ws-disc");
+      disc.setAttribute("cx",pos[0]); disc.setAttribute("cy",pos[1]);
+      disc.setAttribute("r",16.5);
+      face.appendChild(disc);
       var t = document.createElementNS(NS,"text");
-      t.setAttribute("x", 200 + Math.cos(a)*177);
-      t.setAttribute("y", 200 + Math.sin(a)*177 + 8);
+      t.setAttribute("class","ws-glyph");
+      t.setAttribute("x", pos[0]);
+      t.setAttribute("y", pos[1] + 8);
       t.setAttribute("text-anchor","middle");
       t.setAttribute("fill", s.color);
       t.textContent = s.g + VS;
-      wheel.appendChild(t);
-      var a2 = a + Math.PI/12, line = document.createElementNS(NS,"line");
-      line.setAttribute("x1",200+Math.cos(a2)*158); line.setAttribute("y1",200+Math.sin(a2)*158);
-      line.setAttribute("x2",200+Math.cos(a2)*196); line.setAttribute("y2",200+Math.sin(a2)*196);
-      line.setAttribute("stroke","#D9DDE3");
-      wheel.appendChild(line);
+      face.appendChild(t);
+      g.appendChild(face);
+      g.addEventListener("click", function(){
+        if(window.ZC_openConstellation) window.ZC_openConstellation(i);
+      });
+      g.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          if(window.ZC_openConstellation) window.ZC_openConstellation(i);
+        }
+      });
+      wheel.appendChild(g);
     });
     var fg = $("footerGlyphs");
     SIGNS.forEach(function(s){
@@ -5952,6 +6413,7 @@
 <script src="assets-data/bg-20261214-1.js"></script>
 <script src="assets-data/bg-20261214-2.js"></script>
 <script src="assets-data/bg-20261214-3.js"></script>
+<script src="assets-data/img-20261214c-1.js"></script>
 <script>
 (function(){
   var A=window.PAGE_ASSETS||{};
@@ -5983,6 +6445,28 @@
       }
     }).catch(function(){secCache[view]=false;});
   }
+
+  var constelCache=null;
+  function ensureConstel(){
+    if(constelCache) return constelCache;
+    constelCache=Promise.all([1,2].map(function(i){return loadScript('assets-data/constel-20261214c-'+i+'.js');})).then(function(){
+      var p=window.CONSTEL_VIDEO_PARTS||[];
+      var v=document.getElementById('constelVideo');
+      var so=document.getElementById('constelSource');
+      if(!v||!so||p.length<2) return;
+      so.src='data:video/mp4;base64,'+p.join('');
+      v.load();
+      var ov=document.getElementById('constelOverlay');
+      if(ov&&!ov.hidden){var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});}
+    }).catch(function(){constelCache=null;});
+    return constelCache;
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('.wheel-sign-btn')) ensureConstel();
+  },true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('wheel-sign-btn')) ensureConstel();
+  },true);
   function syncSection(){ensureSection(document.documentElement.getAttribute('data-view')||'inicio');}
   syncSection();
   if(window.MutationObserver){new MutationObserver(syncSection).observe(document.documentElement,{attributes:true,attributeFilter:['data-view']});}
